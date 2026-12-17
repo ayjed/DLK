@@ -6,6 +6,8 @@ import { ChevronDown, Search, X } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import {
+  BULK_ENQUIRY_LINK,
+  HOME_NAV_LINK,
   NAV_CATEGORIES,
   PRIMARY_NAV_LINKS,
 } from "@/components/layout/nav-data";
@@ -84,6 +86,13 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
         </form>
 
         <nav aria-label="Mobile primary">
+          <Link
+            href={HOME_NAV_LINK.href}
+            onClick={onClose}
+            className="flex h-11 items-center border-b border-line text-xs font-semibold uppercase tracking-[0.12em] text-ink focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            {HOME_NAV_LINK.label}
+          </Link>
           <div className="border-b border-line py-2">
             <p className="py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">
               Categories
@@ -142,12 +151,12 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
 
         <div className="mt-6">
           <Button
-            href="/bulk-custom"
+            href={BULK_ENQUIRY_LINK.href}
             variant="dark"
             onClick={onClose}
             className="w-full"
           >
-            Bulk Inquiry
+            {BULK_ENQUIRY_LINK.label}
           </Button>
         </div>
       </div>

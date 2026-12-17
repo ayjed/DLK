@@ -57,10 +57,10 @@ export const NAV_CATEGORIES: NavCategory[] = [
   },
 ];
 
+export const HOME_NAV_LINK = { label: "Home", href: "/" };
+export const BULK_ENQUIRY_LINK = { label: "Bulk Enquiry", href: "/bulk-custom" };
+
 export const PRIMARY_NAV_LINKS = [
-  { label: "New Arrivals", href: "/new-arrivals" },
-  { label: "Collections", href: "/collections/peak-picks" },
-  { label: "Bulk & Custom", href: "/bulk-custom" },
   { label: "Factory", href: "/factory" },
   { label: "About", href: "/about-us" },
 ];

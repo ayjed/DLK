@@ -11,7 +11,7 @@ import { MegaMenu } from "@/components/layout/MegaMenu";
 import { MobileDrawer } from "@/components/layout/MobileDrawer";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { CartDrawer } from "@/components/layout/CartDrawer";
-import { PRIMARY_NAV_LINKS } from "@/components/layout/nav-data";
+import { BULK_ENQUIRY_LINK, HOME_NAV_LINK, PRIMARY_NAV_LINKS } from "@/components/layout/nav-data";
 import { useCart } from "@/lib/cart";
 
 export function Header() {
@@ -100,10 +100,10 @@ export function Header() {
           <ul className="flex items-center gap-6">
             <li>
               <Link
-                href="/new-arrivals"
+                href={HOME_NAV_LINK.href}
                 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
               >
-                New Arrivals
+                {HOME_NAV_LINK.label}
               </Link>
             </li>
             <li
@@ -127,7 +127,7 @@ export function Header() {
               </button>
               <MegaMenu isOpen={megaOpen} onClose={() => setMegaOpen(false)} />
             </li>
-            {PRIMARY_NAV_LINKS.slice(1).map((item) => (
+            {PRIMARY_NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -139,8 +139,8 @@ export function Header() {
             ))}
           </ul>
 
-          <Button href="/bulk-custom" variant="outline-dark" className="h-9 px-4">
-            Bulk Inquiry
+          <Button href={BULK_ENQUIRY_LINK.href} variant="outline-dark" className="h-9 px-4">
+            {BULK_ENQUIRY_LINK.label}
           </Button>
         </Container>
       </nav>
