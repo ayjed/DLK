@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,19 @@ Route::controller(SiteController::class)->group(function () {
     Route::get('/robots.txt', 'robots');
     Route::get('/feed.xml', 'feed');
 });
+
+Route::prefix('admin/enquiries/{enquiry}')->name('admin.enquiries.')->middleware('admin')
+    ->controller(QuotationController::class)->group(function () {
+        Route::get('/', 'show')->name('show');
+        Route::patch('/assignment', 'assign')->name('assign');
+        Route::post('/notes', 'note')->name('notes');
+        Route::get('/quotations/create', 'edit')->name('quotations.create');
+        Route::post('/quotations', 'save')->name('quotations.store');
+        Route::get('/quotations/{quotation}', 'edit')->whereNumber('quotation')->name('quotations.show');
+        Route::put('/quotations/{quotation}', 'save')->whereNumber('quotation')->name('quotations.update');
+        Route::post('/quotations/{quotation}/send', 'send')->whereNumber('quotation')->middleware('throttle:10,1')->name('quotations.send');
+        Route::post('/quotations/{quotation}/response', 'response')->whereNumber('quotation')->name('quotations.response');
+    });
 Route::permanentRedirect('/vp-osinbajo-visits-to-dlk-clothing-signature-limited', '/blog/vp-osinbajo-visits-to-dlk-clothing-signature-limited');
 Route::permanentRedirect('/dlk-exhibiting-at-intra-africa-trade-fair', '/blog/dlk-exhibiting-at-intra-africa-trade-fair');
 Route::post('/enquiries/{kind}', [EnquiryController::class, 'submit'])->whereIn('kind', ['quote', 'contact'])->middleware('throttle:6,1');
@@ -51,7 +65,7 @@ Route::prefix('admin')->name('admin.')->controller(AdminController::class)->grou
         Route::get('/posts/{post}/edit', 'postForm')->name('posts.edit');
         Route::post('/posts', 'savePost')->name('posts.store');
         Route::put('/posts/{post}', 'savePost')->name('posts.update');
-        Route::get('/enquiries','enquiries')->name('enquiries');
-        Route::patch('/enquiries/{enquiry}','updateEnquiry')->name('enquiries.update');
+        Route::get('/enquiries', 'enquiries')->name('enquiries');
+        Route::patch('/enquiries/{enquiry}', 'updateEnquiry')->name('enquiries.update');
     });
 });

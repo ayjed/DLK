@@ -31,6 +31,14 @@ The React header, search overlay, cart and scroll-controlled category stack are 
 
 URLs are retained for product, category, collection, blog and company pages. Product prices are stored internally as optional values and never exposed publicly until DLK approves the price policy. The new public quote flow writes enquiry records before offering WhatsApp or email handoff. WhatsApp send confirmation remains with the customer.
 
+## Quotation workflow
+
+Run `php artisan migrate --force` on an existing installation to add the quotation tables and enquiry assignment field. Keep the existing database and run the migration before directing staff to the updated inbox.
+
+In **Admin → Enquiries**, open the enquiry reference to assign an administrator, add an internal note or prepare a quote. Enter each line's quantity and unit price in NGN. Include delivery, tax and payment terms explicitly where applicable. The saved quote shows the calculated total and validity date. The send button emails the saved version to the enquiry address using cPanel SMTP and sets the DLK contact mailbox as the reply address.
+
+Staff record replies received by email, phone or WhatsApp as accepted, declined or revision requested. Prepare a new quotation for a revision so previous prices and responses remain available. If email delivery is unconfirmed, check cPanel mail logs and the customer’s receipt before sending a replacement. Internal notes remain in the admin, and the public catalogue remains quote-only.
+
 ## Tests
 
 Run `php artisan test` after installing development dependencies. The suite uses an isolated SQLite temporary database to avoid changing the preview or production database. The local preview has separately been migrated and seeded on MariaDB.

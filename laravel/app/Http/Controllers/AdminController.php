@@ -141,7 +141,7 @@ class AdminController extends Controller
 
     public function enquiries()
     {
-        return view('admin.enquiries', ['enquiries' => Enquiry::latest()->paginate(25)]);
+        return view('admin.enquiries', ['enquiries' => Enquiry::with('assignee')->latest()->paginate(25)]);
     }
 
     public function updateEnquiry(Request $request, Enquiry $enquiry)
