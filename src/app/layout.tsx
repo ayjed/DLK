@@ -4,6 +4,7 @@ import { UtilityBar } from "@/components/layout/UtilityBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/lib/auth";
+import { CartProvider } from "@/lib/cart";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -38,18 +39,20 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col font-sans">
         <AuthProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-paper focus:outline-2 focus:outline-brand"
-          >
-            Skip to main content
-          </a>
-          <UtilityBar />
-          <Header />
-          <div id="main-content" className="flex-1">
-            {children}
-          </div>
-          <Footer />
+          <CartProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-paper focus:outline-2 focus:outline-brand"
+            >
+              Skip to main content
+            </a>
+            <UtilityBar />
+            <Header />
+            <div id="main-content" className="flex-1">
+              {children}
+            </div>
+            <Footer />
+          </CartProvider>
         </AuthProvider>
       </body>
     </html>

@@ -9,12 +9,16 @@ import { Icon } from "@/components/ui/Icon";
 import { MegaMenu } from "@/components/layout/MegaMenu";
 import { MobileDrawer } from "@/components/layout/MobileDrawer";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
+import { CartDrawer } from "@/components/layout/CartDrawer";
 import { PRIMARY_NAV_LINKS } from "@/components/layout/nav-data";
+import { useCart } from "@/lib/cart";
 
 export function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const { totalCount } = useCart();
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -71,14 +75,15 @@ export function Header() {
             <Icon icon={User} size={18} />
             <span className="hidden md:inline">Account</span>
           </Link>
-          <Link
-            href="/cart"
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
             className="flex h-11 items-center gap-2 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink hover:text-mute focus-visible:outline-2 focus-visible:outline-brand"
-            aria-label="Cart (0)"
+            aria-label={`Cart (${totalCount})`}
           >
             <Icon icon={ShoppingBag} size={18} />
-            <span className="hidden md:inline">Cart (0)</span>
-          </Link>
+            <span className="hidden md:inline">Cart ({totalCount})</span>
+          </button>
         </div>
       </Container>
 
@@ -130,6 +135,7 @@ export function Header() {
       <MegaMenu isOpen={megaOpen} onClose={() => setMegaOpen(false)} />
       <MobileDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
     </header>
   );
 }
