@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -16,15 +17,27 @@ type BulkCustomPageProps = {
   searchParams: Promise<{ product?: string }>;
 };
 
-export default async function BulkCustomPage({
+async function BulkCustomFormLoader({
   searchParams,
-}: BulkCustomPageProps) {
+}: {
+  searchParams: Promise<{ product?: string }>;
+}) {
   const { product: productSlug } = await searchParams;
   const [categories, product] = await Promise.all([
     productService.getCategoryTree(),
     productSlug ? productService.getProduct(productSlug) : undefined,
   ]);
 
+  return (
+    <QuoteForm
+      categories={categories}
+      initialProductSlug={product?.slug}
+      initialProductName={product?.name}
+    />
+  );
+}
+
+export default function BulkCustomPage({ searchParams }: BulkCustomPageProps) {
   return (
     <main>
       <Section variant="light">
@@ -41,11 +54,13 @@ export default async function BulkCustomPage({
           </p>
 
           <div className="mt-8 max-w-3xl">
-            <QuoteForm
-              categories={categories}
-              initialProductSlug={product?.slug}
-              initialProductName={product?.name}
-            />
+            <Suspense
+              fallback={
+                <p className="text-sm text-mute">Loading quote form...</p>
+              }
+            >
+              <BulkCustomFormLoader searchParams={searchParams} />
+            </Suspense>
           </div>
         </Container>
       </Section>

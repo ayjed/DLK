@@ -4,8 +4,13 @@ import { NewsletterForm } from "@/components/layout/NewsletterForm";
 
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 
-export function Footer() {
-  const year = new Date().getFullYear();
+async function getCurrentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+export async function Footer() {
+  const year = await getCurrentYear();
 
   return (
     <footer className="mt-auto bg-ink text-paper">
