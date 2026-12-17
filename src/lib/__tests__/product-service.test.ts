@@ -1,10 +1,26 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { productService } from "@/lib/product-service";
 
 describe("productService", () => {
-  it("resolves all 25 seed products", async () => {
+  it("lists all 89 published products with distinct slugs, valid categories, and a local photo", async () => {
     const products = await productService.getProducts();
-    expect(products).toHaveLength(25);
+    expect(products).toHaveLength(89);
+    expect(new Set(products.map(({ slug }) => slug)).size).toBe(products.length);
+    for (const product of products) {
+      expect(product.images[0], product.slug).toMatch(/^\/images\//);
+      expect(existsSync(join(process.cwd(), "public", product.images[0]!)), product.slug).toBe(true);
+      expect(product.categorySlugs.length, product.slug).toBeGreaterThan(0);
+      for (const slug of product.categorySlugs) {
+        expect(await productService.getCategoryBySlug(slug), product.slug).toBeDefined();
+      }
+    }
+  });
+
+  it("keeps unverified seed items out of public product lookups", async () => {
+    expect(await productService.getProduct("dlk-tactical-backpack")).toBeUndefined();
+    expect(await productService.getProduct("dlk-steel-toe-safety-boot")).toBeUndefined();
   });
 
   it("looks up a product by exact slug", async () => {

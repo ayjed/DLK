@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
-import { QuoteForm } from "@/components/forms/QuoteForm";
+import { Button } from "@/components/ui/Button";
+import { SITE_INFO } from "@/data/site";
 import { productService } from "@/lib/product-service";
 
 export const metadata: Metadata = {
@@ -17,23 +18,21 @@ type BulkCustomPageProps = {
   searchParams: Promise<{ product?: string }>;
 };
 
-async function BulkCustomFormLoader({
+async function QuoteContactLinks({
   searchParams,
 }: {
   searchParams: Promise<{ product?: string }>;
 }) {
   const { product: productSlug } = await searchParams;
-  const [categories, product] = await Promise.all([
-    productService.getCategoryTree(),
-    productSlug ? productService.getProduct(productSlug) : undefined,
-  ]);
+  const product = typeof productSlug === "string" ? await productService.getProduct(productSlug) : undefined;
+  const subject = product ? `Quote request for ${product.name}` : "Bulk or custom quote request";
+  const body = [product && `Product: ${product.name}`, "Quantity: ", "Sizes and colours: ", "Customisation: ", "Delivery location: "].filter(Boolean).join("\n");
 
   return (
-    <QuoteForm
-      categories={categories}
-      initialProductSlug={product?.slug}
-      initialProductName={product?.name}
-    />
+    <div className="flex flex-wrap gap-3">
+      <Button href={`mailto:${SITE_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}>Email your quote request</Button>
+      <Button href={`tel:${SITE_INFO.phone.replaceAll(" ", "")}`} variant="outline-dark">Call DLK</Button>
+    </div>
   );
 }
 
@@ -49,17 +48,17 @@ export default function BulkCustomPage({ searchParams }: BulkCustomPageProps) {
             Request a bulk or custom quote
           </h1>
           <p className="mt-3 max-w-[65ch] text-base leading-[1.6] text-mute">
-            Every order is manufactured at our factory in Lugbe, Abuja. Send us
-            your quantities, customisation requirements and delivery state.
+            Tell us the products and quantities you need, any customisation,
+            and where the order should be delivered.
           </p>
 
           <div className="mt-8 max-w-3xl">
             <Suspense
               fallback={
-                <p className="text-sm text-mute">Loading quote form...</p>
+                <p className="text-sm text-mute">Loading quote contact details…</p>
               }
             >
-              <BulkCustomFormLoader searchParams={searchParams} />
+              <QuoteContactLinks searchParams={searchParams} />
             </Suspense>
           </div>
         </Container>

@@ -30,18 +30,15 @@ export function ManufacturingBanner() {
 
           <div>
             <h2 className="font-display text-xl font-bold uppercase leading-tight tracking-[0.04em] text-paper md:text-2xl">
-              A white glove manufacturing experience
+              Custom manufacturing
             </h2>
             <p className="mt-3 max-w-[65ch] text-base leading-[1.6] text-mute-dark">
-              Every order is made at our factory in Lugbe, Abuja. Choose logo
-              embroidery or printing, colours and sizes to your requirements.
+              Order workwear and uniforms in your sizes and colours, with logo
+              embroidery or printing.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button href="/bulk-custom" variant="light">
-                Request a quote
-              </Button>
-              <Button href="/contact" variant="outline-light">
-                Contact our team
+              <Button href="/factory" variant="outline-light">
+                Explore our factory
               </Button>
             </div>
           </div>

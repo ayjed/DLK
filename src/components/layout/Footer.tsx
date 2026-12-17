@@ -1,8 +1,9 @@
-import Link from "next/link";
+import { FooterLink } from "@/components/layout/FooterLink";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { NewsletterForm } from "@/components/layout/NewsletterForm";
+import { SITE_INFO } from "@/data/site";
 
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+const CONTACT_EMAIL = SITE_INFO.email;
 
 async function getCurrentYear() {
   "use cache";
@@ -17,17 +18,17 @@ export async function Footer() {
       <Container className="py-12 md:py-16">
         <div className="flex flex-col justify-between gap-8 border-b border-line-dark pb-10 md:flex-row md:items-end">
           <div>
-            <Link
+            <FooterLink
               href="/"
-              className="inline-block font-display text-xl font-extrabold uppercase tracking-[0.06em] text-paper focus-visible:outline-2 focus-visible:outline-brand"
+              className="inline-flex items-center gap-3 font-display text-xl font-extrabold uppercase tracking-[0.06em] text-paper focus-visible:outline-2 focus-visible:outline-brand"
             >
-              <span className="text-brand-on-dark">DLK</span> Clothing Signatures
-            </Link>
+              <Image src="/images/dlk-logo.webp" alt="DLK" width={48} height={48} />
+              Clothing Signatures
+            </FooterLink>
             <p className="mt-2 max-w-md text-sm text-mute-dark">
               Garment, PPE, shoe and outsole manufacturing in Lugbe, Abuja.
             </p>
           </div>
-          <NewsletterForm />
         </div>
 
         <div className="grid grid-cols-1 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -67,46 +68,46 @@ export async function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link href="/product-category/footwear" className="hover:text-mute-dark">
+                <FooterLink href="/product-category/footwear" className="hover:text-mute-dark">
                   Footwear &amp; Boots
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link
+                <FooterLink
                   href="/product-category/personal-protective-equipment-ppe"
                   className="hover:text-mute-dark"
                 >
                   PPE
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link
+                <FooterLink
                   href="/product-category/garments/service-uniforms"
                   className="hover:text-mute-dark"
                 >
                   Service Uniforms
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link
+                <FooterLink
                   href="/product-category/garments/school-uniforms"
                   className="hover:text-mute-dark"
                 >
                   School Uniforms
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link href="/product-category/bags-2" className="hover:text-mute-dark">
+                <FooterLink href="/product-category/bags-2" className="hover:text-mute-dark">
                   Bags
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link
+                <FooterLink
                   href="/product-category/hotel-industry-wears"
                   className="hover:text-mute-dark"
                 >
                   Hotel Industry Wears
-                </Link>
+                </FooterLink>
               </li>
             </ul>
           </div>
@@ -117,19 +118,19 @@ export async function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link href="/bulk-custom" className="hover:text-mute-dark">
+                <FooterLink href="/bulk-custom" className="hover:text-mute-dark">
                   Request a quote
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link href="/bulk-custom" className="hover:text-mute-dark">
+                <FooterLink href="/bulk-custom" className="hover:text-mute-dark">
                   Custom manufacturing
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link href="/order-tracking" className="hover:text-mute-dark">
+                <FooterLink href="/order-tracking" className="hover:text-mute-dark">
                   Order tracking
-                </Link>
+                </FooterLink>
               </li>
             </ul>
           </div>
@@ -140,34 +141,34 @@ export async function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link href="/about-us" className="hover:text-mute-dark">
+                <FooterLink href="/about-us" className="hover:text-mute-dark">
                   About us
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link href="/factory" className="hover:text-mute-dark">
+                <FooterLink href="/factory" className="hover:text-mute-dark">
                   Factory
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-mute-dark">
+                <FooterLink href="/blog" className="hover:text-mute-dark">
                   Our press
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-mute-dark">
+                <FooterLink href="/contact" className="hover:text-mute-dark">
                   Contact
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link href="/term-conditions" className="hover:text-mute-dark">
+                <FooterLink href="/term-conditions" className="hover:text-mute-dark">
                   Terms &amp; conditions
-                </Link>
+                </FooterLink>
               </li>
               <li>
-                <Link href="/privacy-policy" className="hover:text-mute-dark">
+                <FooterLink href="/privacy-policy" className="hover:text-mute-dark">
                   Privacy policy
-                </Link>
+                </FooterLink>
               </li>
             </ul>
           </div>

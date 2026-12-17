@@ -14,7 +14,7 @@ export function Hero() {
           width={2400}
           height={1100}
           dark
-          label="Workers in DLK uniforms and PPE on the factory floor"
+          label="Restored view of workers on the DLK factory floor"
           className="border-0"
         />
       </div>
@@ -41,19 +41,17 @@ export function Hero() {
       <Container className="relative z-10 py-10 md:py-16">
         <div className="max-w-[560px]">
           <p className="animate-hero-eyebrow text-[11px] font-medium uppercase tracking-[0.1em] text-mute-dark">
-            The modern industrial standard
+            Made in Abuja, Nigeria
           </p>
           <h1 className="animate-hero-title mt-3 font-display text-[28px] font-extrabold uppercase leading-[1.05] tracking-normal text-paper md:text-[44px]">
-            AVAILABLE NOW — PRECISION-CRAFTED INDUSTRIAL GEAR &amp; UNIFORMS,
-            READY TO DEPLOY.
+            Workwear, safety gear &amp; uniforms
           </h1>
           <p className="animate-hero-body mt-4 max-w-[65ch] text-base leading-[1.6] text-mute-dark">
-            Safety wear, uniforms, footwear and bags made at our factory in
-            Abuja and supplied direct to organisations and individuals.
+            Factory-direct supply for businesses, teams and individuals.
           </p>
           <div className="animate-hero-actions mt-6 flex flex-wrap gap-3">
             <Button href="/shop" variant="light">
-              Shop now
+              Browse products
             </Button>
             <Button href="/bulk-custom" variant="outline-light">
               Request quote

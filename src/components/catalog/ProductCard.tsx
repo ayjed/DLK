@@ -2,17 +2,15 @@
 
 import Link from "next/link";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { usePriceVisibility } from "@/lib/auth";
-import { formatNgn } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
 type ProductCardProps = {
   product: Product;
   categoryLabel?: string;
+  showPrice?: boolean;
 };
 
-export function ProductCard({ product, categoryLabel }: ProductCardProps) {
-  const { canViewPrices } = usePriceVisibility();
+export function ProductCard({ product, categoryLabel, showPrice = true }: ProductCardProps) {
   const tag =
     categoryLabel ?? product.categorySlugs[0]?.replaceAll("-", " ") ?? "Product";
 
@@ -27,6 +25,8 @@ export function ProductCard({ product, categoryLabel }: ProductCardProps) {
             slot={`products/${product.slug}-1`}
             width={1000}
             height={1000}
+            src={product.images[0]}
+            sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
             className="border-0"
           />
         </div>
@@ -38,27 +38,14 @@ export function ProductCard({ product, categoryLabel }: ProductCardProps) {
         </h3>
       </Link>
 
-      <div className="mt-1.5 text-xs">
-        {!canViewPrices ? (
-          <Link
-            href="/my-account"
-            className="text-mute underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            Login to see price
-          </Link>
-        ) : product.priceNgn !== undefined ? (
-          <span className="font-semibold text-ink">
-            {formatNgn(product.priceNgn)}
-          </span>
-        ) : (
-          <Link
-            href={`/bulk-custom?product=${product.slug}`}
-            className="text-mute underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            Request a quote
-          </Link>
-        )}
-      </div>
+      {showPrice && (
+        <Link
+          href={`/bulk-custom?product=${product.slug}`}
+          className="mt-1.5 self-start text-xs text-mute underline underline-offset-4 hover:text-ink"
+        >
+          Request a quote
+        </Link>
+      )}
     </article>
   );
 }

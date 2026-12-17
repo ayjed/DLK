@@ -55,11 +55,6 @@ async function CollectionContent({ params }: PageProps) {
       <p className="mt-2 max-w-[65ch] text-base text-mute">
         {data.collection.description}
       </p>
-      {data.collection.unconfirmed ? (
-        <p className="mt-3 inline-block border border-line bg-fog px-3 py-1.5 text-xs text-mute">
-          TODO(owner): confirm curated product list for {data.collection.name}.
-        </p>
-      ) : null}
       <div className="mt-8">
         <ProductGrid products={data.products} showFilters={false} />
       </div>

@@ -12,6 +12,7 @@ export function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
 
   return (
     <div
+      id="desktop-product-categories"
       role="region"
       aria-label="Product categories"
       className="absolute inset-x-0 top-full z-40 border-b border-line bg-paper"

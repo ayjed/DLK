@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
-import { AccountClient } from "@/components/forms/AccountClient";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "My Account | DLK Clothing Signatures",
   description:
-    "Sign in or register to view trade pricing and manage enquiries with DLK Clothing Signatures Limited.",
+    "Contact DLK Clothing Signatures Limited for account and trade pricing enquiries.",
   alternates: { canonical: "/my-account" },
 };
 
@@ -23,10 +23,10 @@ export default function MyAccountPage() {
             My account
           </h1>
           <p className="mt-2 max-w-[65ch] text-base text-mute">
-            Sign in to unlock price visibility across the catalogue.
+            Contact DLK for trade pricing, account support or help with an existing order.
           </p>
           <div className="mt-8">
-            <AccountClient />
+            <Button href="/contact">Contact account support</Button>
           </div>
         </Container>
       </Section>

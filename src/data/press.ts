@@ -3,11 +3,11 @@ import type { PressPost } from "@/lib/types";
 export const PRESS_POSTS: PressPost[] = [
   {
     slug: "vp-osinbajo-visits-to-dlk-clothing-signature-limited",
-    title: "VP Osinbajo visits to DLK Clothing Signature Limited",
+    title: "Vice President Osinbajo visits DLK Clothing Signatures",
     date: "2022-05-12",
     summary:
       "Vice President Yemi Osinbajo visited DLK Clothing Signatures Limited in Lugbe, Abuja.",
-    body: "TODO(owner): provide full press post body for VP Osinbajo visit (12 May 2022).",
+    body: "DLK published news of the visit on 12 May 2022. The visit took place at its manufacturing facility in Lugbe, Abuja.",
   },
   {
     slug: "dlk-exhibiting-at-intra-africa-trade-fair",
@@ -15,6 +15,6 @@ export const PRESS_POSTS: PressPost[] = [
     date: "2022-04-04",
     summary:
       "DLK Clothing Signatures Limited exhibited its Nigerian-manufactured garments, PPE and footwear at the Intra-Africa Trade Fair.",
-    body: "TODO(owner): provide full press post body for Intra-Africa Trade Fair (4 April 2022).",
+    body: "DLK featured its manufacturing business at the Intra-African Trade Fair. The company published its exhibition update on 4 April 2022.",
   },
 ];

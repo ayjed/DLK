@@ -14,8 +14,6 @@ export const metadata: Metadata = {
 };
 
 export default function FactoryPage() {
-  const showUnconfirmed = process.env.NEXT_PUBLIC_SHOW_UNCONFIRMED === "true";
-
   return (
     <main>
       <Section variant="light" id="factory">
@@ -49,6 +47,9 @@ export default function FactoryPage() {
               />
             </div>
           </div>
+          <p className="mt-3 text-xs text-mute">
+            Factory views restored from DLK reference photos.
+          </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/bulk-custom" variant="dark">
@@ -61,30 +62,6 @@ export default function FactoryPage() {
         </Container>
       </Section>
 
-      {showUnconfirmed ? (
-        <Section variant="fog" className="border-t border-line">
-          <Container className="space-y-10">
-            <div id="showroom">
-              <h2 className="font-display text-lg font-bold uppercase tracking-[0.08em]">
-                Abuja Showroom
-              </h2>
-              <p className="mt-2 text-sm text-mute">
-                TODO(owner): confirm Abuja showroom exists, address and opening
-                hours.
-              </p>
-            </div>
-            <div id="distribution" className="border-t border-line pt-8">
-              <h2 className="font-display text-lg font-bold uppercase tracking-[0.08em]">
-                Distribution
-              </h2>
-              <p className="mt-2 text-sm text-mute">
-                TODO(owner): confirm delivery coverage and states served before
-                using &ldquo;nationwide&rdquo;.
-              </p>
-            </div>
-          </Container>
-        </Section>
-      ) : null}
     </main>
   );
 }

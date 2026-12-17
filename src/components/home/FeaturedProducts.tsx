@@ -7,10 +7,12 @@ import { productService } from "@/lib/product-service";
 import type { Product } from "@/lib/types";
 
 const FEATURED_SLUGS = [
-  "dlk-steel-toe-safety-boot",
+  "rain-boot",
+  "safety-rainboot",
   "fluorescent-hi-visibility-zip-front-coverall-yellow-green",
-  "safety-vest-reflective-vest-orange",
-  "dlk-tactical-backpack",
+  "hard-hat",
+  "safety-boots",
+  "dlk-desert-boots",
 ];
 
 export async function FeaturedProducts() {
@@ -20,11 +22,10 @@ export async function FeaturedProducts() {
   const products = results.filter((p): p is Product => Boolean(p));
 
   return (
-    <Section variant="light" className="pt-0 md:pt-0">
+    <Section variant="light">
       <Container>
         <SectionTitle
           title="Featured products"
-          subtitle="Built for demanding industrial and service work."
           action={
             <TextLink
               href="/shop"
@@ -34,9 +35,9 @@ export async function FeaturedProducts() {
             </TextLink>
           }
         />
-        <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 xl:grid-cols-6">
           {products.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+            <ProductCard key={product.slug} product={product} showPrice={false} />
           ))}
         </div>
       </Container>

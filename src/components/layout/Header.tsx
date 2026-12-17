@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -18,15 +19,21 @@ export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const categoriesTrigger = useRef<HTMLButtonElement>(null);
   const { totalCount } = useCart();
 
   useEffect(() => {
+    if (!megaOpen) return;
+
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setMegaOpen(false);
+      if (e.key === "Escape") {
+        setMegaOpen(false);
+        categoriesTrigger.current?.focus();
+      }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [megaOpen]);
 
   return (
     <header
@@ -46,11 +53,9 @@ export function Header() {
           </button>
           <Link
             href="/"
-            className="flex items-baseline gap-2 focus-visible:outline-2 focus-visible:outline-brand"
+            className="flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-brand"
           >
-            <span className="font-display text-xl font-extrabold uppercase tracking-[0.06em] text-brand">
-              DLK
-            </span>
+            <Image src="/images/dlk-logo-transparent.webp" alt="DLK" width={44} height={44} className="shrink-0" />
             <span className="hidden text-[11px] font-semibold uppercase tracking-[0.1em] text-ink sm:inline">
               Clothing Signatures Limited
             </span>
@@ -101,18 +106,26 @@ export function Header() {
                 New Arrivals
               </Link>
             </li>
-            <li>
+            <li
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setMegaOpen(false);
+                }
+              }}
+            >
               <button
+                ref={categoriesTrigger}
                 type="button"
                 aria-expanded={megaOpen}
-                onClick={() => setMegaOpen((prev) => !prev)}
+                aria-controls={megaOpen ? "desktop-product-categories" : undefined}
+                onClick={() => setMegaOpen(true)}
                 onMouseEnter={() => setMegaOpen(true)}
-                onFocus={() => setMegaOpen(true)}
                 className="inline-flex h-11 items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
               >
                 Categories
                 <Icon icon={ChevronDown} size={14} />
               </button>
+              <MegaMenu isOpen={megaOpen} onClose={() => setMegaOpen(false)} />
             </li>
             {PRIMARY_NAV_LINKS.slice(1).map((item) => (
               <li key={item.href}>
@@ -132,7 +145,6 @@ export function Header() {
         </Container>
       </nav>
 
-      <MegaMenu isOpen={megaOpen} onClose={() => setMegaOpen(false)} />
       <MobileDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />

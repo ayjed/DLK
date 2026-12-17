@@ -133,7 +133,7 @@ export default function CartPage() {
 
                 {proceedClicked ? (
                   <p className="mt-4 border border-line bg-paper p-3 text-xs text-ink">
-                    Checkout coming soon, request a quote instead.
+                    Contact DLK for a quote on your selected items.
                   </p>
                 ) : null}
 

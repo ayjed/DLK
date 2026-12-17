@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { CATEGORY_TREE } from "@/data/categories";
 import { COLLECTIONS } from "@/data/collections";
 import { PRESS_POSTS } from "@/data/press";
-import { SEED_PRODUCTS } from "@/data/products";
+import { PUBLISHED_PRODUCTS } from "@/data/products";
 import type { Category } from "@/lib/types";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dlk.com.ng";
@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const categoryRoutes = collectCategoryPaths(CATEGORY_TREE);
-  const productRoutes = SEED_PRODUCTS.map((p) => `/product/${p.slug}`);
+  const productRoutes = PUBLISHED_PRODUCTS.map((p) => `/product/${p.slug}`);
   const collectionRoutes = COLLECTIONS.map((c) => `/collections/${c.slug}`);
   const pressRoutes = PRESS_POSTS.map((p) => `/blog/${p.slug}`);
 

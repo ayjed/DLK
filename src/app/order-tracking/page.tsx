@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
-import { OrderTrackingForm } from "@/components/forms/OrderTrackingForm";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Order Tracking | DLK Clothing Signatures",
@@ -23,10 +23,10 @@ export default function OrderTrackingPage() {
             Order tracking
           </h1>
           <p className="mt-2 max-w-[65ch] text-base text-mute">
-            Enter your order or quote ID and billing email to check status.
+            Contact DLK for an order update. Have your order or quote reference ready.
           </p>
           <div className="mt-8">
-            <OrderTrackingForm />
+            <Button href="/contact">Contact order support</Button>
           </div>
         </Container>
       </Section>

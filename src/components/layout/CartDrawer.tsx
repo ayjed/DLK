@@ -145,7 +145,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
           <div className="border-t border-line p-6">
             {proceedClicked ? (
               <div className="mb-4 border border-line bg-fog p-3 text-xs text-ink">
-                Checkout coming soon, request a quote instead.
+                Contact DLK for a quote on your selected items.
               </div>
             ) : null}
             <div className="flex flex-col gap-2">

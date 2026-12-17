@@ -9,7 +9,7 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductPriceAction } from "@/components/catalog/ProductPriceAction";
-import { SEED_PRODUCTS } from "@/data/products";
+import { PUBLISHED_PRODUCTS } from "@/data/products";
 import { productService } from "@/lib/product-service";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 
@@ -18,7 +18,7 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return SEED_PRODUCTS.map((p) => ({ slug: p.slug }));
+  return PUBLISHED_PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -99,6 +99,8 @@ async function ProductContent({ params }: PageProps) {
                 slot={`products/${product.slug}-1`}
                 width={1000}
                 height={1000}
+                src={product.images[0]}
+                label={product.name}
                 className="border-0"
               />
             </div>
@@ -120,12 +122,6 @@ async function ProductContent({ params }: PageProps) {
               {product.regulatory ? (
                 <p className="mt-3 inline-block border border-line bg-fog px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink">
                   {product.regulatory}
-                </p>
-              ) : null}
-
-              {product.unverified ? (
-                <p className="mt-3 border border-line bg-fog px-3 py-2 text-xs text-mute">
-                  TODO(owner): confirm product availability and exact name.
                 </p>
               ) : null}
 

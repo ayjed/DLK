@@ -1,14 +1,13 @@
 import { Smartphone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { SITE_INFO } from "@/data/site";
 
 export function AppBanner() {
   return (
     <section aria-label="DLK Mobile App" className="bg-ink text-paper">
       <Container className="py-10 md:py-12">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+        <div className="max-w-3xl">
           <div>
             <h2 className="font-display text-xl font-bold uppercase tracking-[0.04em] text-paper md:text-2xl">
               The DLK Clothing app
@@ -38,30 +37,6 @@ export function AppBanner() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center md:justify-end">
-            <div className="relative flex h-[200px] w-full max-w-[380px] items-center justify-end">
-              <div className="h-[180px] w-[220px] border border-line-dark bg-ink-2">
-                <ImagePlaceholder
-                  slot="app-screens"
-                  width={900}
-                  height={600}
-                  dark
-                  label="DLK mobile app screen preview"
-                  className="border-0"
-                />
-              </div>
-              <div className="-ml-10 mt-6 h-[180px] w-[200px] border border-line-dark bg-ink-2">
-                <ImagePlaceholder
-                  slot="app-screens"
-                  width={900}
-                  height={600}
-                  dark
-                  label="DLK mobile app catalogue preview"
-                  className="border-0"
-                />
-              </div>
-            </div>
-          </div>
         </div>
       </Container>
     </section>

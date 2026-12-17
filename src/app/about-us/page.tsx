@@ -24,7 +24,8 @@ export default function AboutUsPage() {
             {SITE_INFO.legalName}
           </h1>
           <p className="mt-3 max-w-[65ch] text-base leading-[1.6] text-mute">
-            A division of {SITE_INFO.divisionOf}. {SITE_INFO.description}
+            A Nigerian-registered division of {SITE_INFO.divisionOf}, manufacturing
+            garments, protective equipment, footwear and shoe outsoles in Lugbe, Abuja.
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -38,20 +39,18 @@ export default function AboutUsPage() {
             </div>
 
             <div className="space-y-4 text-sm leading-relaxed text-ink">
-              <p>
-                DLK manufactures garments, personal protective equipment (PPE),
-                footwear (including shoe outsoles) and bags at its factories in
-                Lugbe, Abuja.
-              </p>
-              <p>
-                Regulatory record on file: Sterilized Disposable Mask (Blue),
-                NAFDAC REG. NO: A3-100274.
-              </p>
-              <p className="border border-line bg-fog p-4 text-xs text-mute">
-                TODO(owner): confirm company history, production capacity, and
-                any ISO, SON or EN certifications before publishing additional
-                claims.
-              </p>
+              <section>
+                <h2 className="font-display text-lg font-bold">Uniforms and apparel</h2>
+                <p>DLK makes uniforms for military, police, immigration and private security services, as well as workwear for construction, healthcare, hospitality, housekeeping, salons and spas. Its clothing range also includes school and corporate uniforms, sportswear, traditional clothing, costumes and graduation gowns.</p>
+              </section>
+              <section>
+                <h2 className="font-display text-lg font-bold">Footwear and equipment</h2>
+                <p>The range spans jungle, desert, rain and safety boots, school and closed shoes, sneakers, slippers and sandals. DLK also supplies bags and protective equipment, and makes rubber and PVC shoe outsoles.</p>
+              </section>
+              <section>
+                <h2 className="font-display text-lg font-bold">Garment branding</h2>
+                <p>Custom options include computerised embroidery, garment printing, woven labels, name tags and badges.</p>
+              </section>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button href="/bulk-custom" variant="dark">
                   Request a quote

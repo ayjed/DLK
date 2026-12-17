@@ -1,6 +1,6 @@
 import { CATEGORY_TREE } from "@/data/categories";
 import { COLLECTIONS } from "@/data/collections";
-import { SEED_PRODUCTS } from "@/data/products";
+import { PUBLISHED_PRODUCTS } from "@/data/products";
 import type { Category, Collection, CollectionSlug, Product } from "@/lib/types";
 
 export interface ProductService {
@@ -42,11 +42,11 @@ const CATEGORY_BY_SLUG = new Map(ALL_CATEGORIES.map((c) => [c.slug, c]));
 
 export const productService: ProductService = {
   async getProducts() {
-    return SEED_PRODUCTS;
+    return PUBLISHED_PRODUCTS;
   },
 
   async getProduct(slug: string) {
-    return SEED_PRODUCTS.find((p) => p.slug === slug);
+    return PUBLISHED_PRODUCTS.find((p) => p.slug === slug);
   },
 
   async getCategoryTree() {
@@ -71,12 +71,12 @@ export const productService: ProductService = {
 
   async getProductsByCategory(slug: string) {
     if (slug === "all-products") {
-      return SEED_PRODUCTS;
+      return PUBLISHED_PRODUCTS;
     }
     const category = CATEGORY_BY_SLUG.get(slug);
     if (!category) return [];
     const validSlugs = new Set(collectDescendantSlugs(category));
-    return SEED_PRODUCTS.filter((p) =>
+    return PUBLISHED_PRODUCTS.filter((p) =>
       p.categorySlugs.some((s) => validSlugs.has(s))
     );
   },
@@ -85,7 +85,7 @@ export const productService: ProductService = {
     const collection = COLLECTIONS.find((c) => c.slug === slug);
     if (!collection) return undefined;
     const products = collection.productSlugs
-      .map((s) => SEED_PRODUCTS.find((p) => p.slug === s))
+      .map((s) => PUBLISHED_PRODUCTS.find((p) => p.slug === s))
       .filter((p): p is Product => Boolean(p));
     return { collection, products };
   },
@@ -93,7 +93,7 @@ export const productService: ProductService = {
   async search(query: string) {
     const q = query.trim().toLowerCase();
     if (!q) return { products: [], categories: [] };
-    const products = SEED_PRODUCTS.filter(
+    const products = PUBLISHED_PRODUCTS.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.slug.toLowerCase().includes(q) ||
