@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         DB::transaction(function () use ($source) {
             $this->categories($source['categories']);
             foreach ($source['products'] as $item) {
-                $product = Product::firstOrCreate(['slug' => $item['slug']], [
+                $product = Product::withTrashed()->firstOrCreate(['slug' => $item['slug']], [
                     'name' => $item['name'], 'summary' => $item['summary'] ?? null, 'details' => $item['details'] ?? [],
                     'regulatory' => $item['regulatory'] ?? null, 'images' => $item['images'], 'price_ngn' => null,
                     'published' => true, 'is_new' => $item['isNew'] ?? false,

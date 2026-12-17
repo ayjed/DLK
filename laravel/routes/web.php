@@ -57,6 +57,7 @@ Route::prefix('admin')->name('admin.')->controller(AdminController::class)->grou
         Route::get('/products/{product}/edit', 'productForm')->name('products.edit');
         Route::post('/products', 'saveProduct')->name('products.store');
         Route::put('/products/{product}', 'saveProduct')->name('products.update');
+        Route::delete('/products/{product}', 'deleteProduct')->name('products.destroy');
         Route::get('/categories', 'categories')->name('categories');
         Route::post('/categories', 'saveCategory')->name('categories.store');
         Route::put('/categories/{category}', 'saveCategory')->name('categories.update');

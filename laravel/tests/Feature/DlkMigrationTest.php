@@ -101,6 +101,31 @@ class DlkMigrationTest extends TestCase
         $this->get('/product/'.$product->slug)->assertNotFound();
     }
 
+    public function test_only_admins_can_delete_products_and_reseeding_keeps_them_deleted(): void
+    {
+        $product = Product::published()->firstOrFail();
+        $admin = User::factory()->create();
+        $staff = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+        $path = '/admin/products/'.$product->id;
+        $publicPath = '/product/'.$product->slug;
+
+        $this->delete($path)->assertRedirect('/admin/login');
+        $this->actingAs($staff)->delete($path)->assertForbidden();
+        $this->get($publicPath)->assertOk();
+
+        $this->actingAs($admin)->get($path.'/edit')->assertOk()->assertSee('Delete product');
+        $this->delete($path)->assertRedirect(route('admin.products'));
+        $this->assertSoftDeleted($product);
+        $this->get($path.'/edit')->assertNotFound();
+        $this->get($publicPath)->assertNotFound();
+        $this->get('/sitemap.xml')->assertDontSee($publicPath);
+
+        $this->seed();
+        $this->assertSoftDeleted($product);
+        $this->assertDatabaseCount('products', 89);
+    }
+
     public function test_admin_can_publish_blog_and_drafts_remain_private(): void
     {
         $admin = User::factory()->create();

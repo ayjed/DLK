@@ -14,4 +14,19 @@
 <input type="hidden" name="is_new" value="0"><label><input type="checkbox" name="is_new" value="1" @checked(old('is_new',$product->is_new))> New arrival</label>
 <button>Save product</button>
 </form>
+@if($product->exists)
+    <section class="panel" aria-labelledby="delete-product-heading">
+        <h2 id="delete-product-heading">Delete product</h2>
+        <p>This removes {{ $product->name }} from the public catalogue and the admin product list.</p>
+        <details>
+            <summary>Review deletion</summary>
+            <form method="post" action="{{ route('admin.products.destroy', $product) }}">
+                @csrf
+                @method('DELETE')
+                <p>Confirm deletion of {{ $product->name }}.</p>
+                <button>Delete product</button>
+            </form>
+        </details>
+    </section>
+@endif
 @endsection

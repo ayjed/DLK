@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = ['slug', 'name', 'summary', 'details', 'regulatory', 'images', 'price_ngn', 'published', 'is_new', 'seo_title', 'seo_description'];
 
     protected function casts(): array

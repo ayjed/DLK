@@ -90,6 +90,13 @@ class AdminController extends Controller
         return redirect()->route('admin.products')->with('status', 'Product saved.');
     }
 
+    public function deleteProduct(Product $product)
+    {
+        $product->delete();
+
+        return redirect()->route('admin.products')->with('status', 'Product deleted from the catalogue.');
+    }
+
     public function categories()
     {
         return view('admin.categories', ['categories' => Category::with('parent')->orderBy('name')->get()]);

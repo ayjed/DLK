@@ -31,6 +31,10 @@ The React header, search overlay, cart and scroll-controlled category stack are 
 
 URLs are retained for product, category, collection, blog and company pages. Product prices are stored internally as optional values and never exposed publicly until DLK approves the price policy. The new public quote flow writes enquiry records before offering WhatsApp or email handoff. WhatsApp send confirmation remains with the customer.
 
+## Product management
+
+From **Admin → Products**, use **Add product** or open an existing product to edit it. To remove an item, open its edit page and select **Review deletion**, then **Delete product**. Deletion removes the item from the storefront, sitemap and admin list while retaining its database record and photos. Re-running the catalogue seeder preserves deletions. Apply `php artisan migrate --force` when updating an existing installation.
+
 ## Quotation workflow
 
 Run `php artisan migrate --force` on an existing installation to add the quotation tables and enquiry assignment field. Keep the existing database and run the migration before directing staff to the updated inbox.
