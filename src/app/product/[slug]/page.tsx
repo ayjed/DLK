@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -8,12 +9,17 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductPriceAction } from "@/components/catalog/ProductPriceAction";
+import { SEED_PRODUCTS } from "@/data/products";
 import { productService } from "@/lib/product-service";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
+
+export function generateStaticParams() {
+  return SEED_PRODUCTS.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -31,7 +37,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductDetailPage({ params }: PageProps) {
+async function ProductContent({ params }: PageProps) {
   const { slug } = await params;
   const product = await productService.getProduct(slug);
   if (!product) notFound();
@@ -74,7 +80,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const productJsonLd = buildProductJsonLd(product);
 
   return (
-    <main>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -159,6 +165,16 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </Container>
         </Section>
       ) : null}
+    </>
+  );
+}
+
+export default function ProductDetailPage({ params }: PageProps) {
+  return (
+    <main>
+      <Suspense fallback={<Container className="py-12 text-sm text-mute">Loading product...</Container>}>
+        <ProductContent params={params} />
+      </Suspense>
     </main>
   );
 }
