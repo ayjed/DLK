@@ -21,10 +21,21 @@ const ibmPlexSans = IBM_Plex_Sans({
   display: "swap",
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dlk.com.ng";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "DLK Clothing Signatures Limited",
   description:
     "Garment, PPE, Shoe and Outsole manufacturing company with factories located in Lugbe, Abuja.",
+  openGraph: {
+    type: "website",
+    siteName: "DLK Clothing Signatures Limited",
+    locale: "en_NG",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
