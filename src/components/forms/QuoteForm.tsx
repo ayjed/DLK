@@ -1,255 +1,239 @@
 "use client";
 
-import { useActionState } from "react";
-import { Button } from "@/components/ui/Button";
-import {
-  submitQuoteAction,
-  type QuoteFormState,
-} from "@/app/bulk-custom/actions";
+import Link from "next/link";
+import { submitQuoteAction } from "@/app/bulk-custom/actions";
+import { EnquiryForm, EnquiryField, enquiryInputClass } from "./EnquiryForm";
+import { useCart } from "@/lib/cart";
 import type { Category } from "@/lib/types";
 
 type QuoteFormProps = {
   categories: Category[];
   initialProductSlug?: string;
   initialProductName?: string;
+  fromCart?: boolean;
 };
-
-const CUSTOMISATION_OPTIONS = [
+const options = [
   "Logo embroidery",
   "Logo print",
   "Custom colours",
   "Custom sizes",
 ];
 
-const INITIAL_STATE: QuoteFormState = { status: "idle" };
-
 export function QuoteForm({
   categories,
   initialProductSlug,
   initialProductName,
+  fromCart = false,
 }: QuoteFormProps) {
-  const [state, formAction, isPending] = useActionState(
-    submitQuoteAction,
-    INITIAL_STATE
-  );
-
-  if (state.status === "success") {
-    return (
-      <div
-        role="status"
-        className="border border-ink bg-fog p-8"
-      >
-        <h2 className="font-display text-lg font-bold uppercase tracking-[0.08em] text-ink">
-          Request received
-        </h2>
-        <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-ink">
-          {state.message}
-        </p>
-        <div className="mt-6">
-          <Button href="/shop" variant="dark">
-            Browse catalogue
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  const err = state.fieldErrors ?? {};
+  const { items } = useCart();
+  const selected = fromCart ? items : [];
 
   return (
-    <form action={formAction} noValidate className="space-y-6">
-      <input
-        type="hidden"
-        name="productSlug"
-        value={initialProductSlug ?? ""}
-      />
-
-      {initialProductName ? (
-        <div className="border border-line bg-fog px-4 py-3 text-sm text-ink">
-          Requesting quote for:{" "}
-          <span className="font-semibold">{initialProductName}</span>
-        </div>
-      ) : null}
-
-      {state.status === "error" && state.message ? (
-        <p role="alert" className="border border-brand bg-fog px-4 py-3 text-sm text-brand">
-          {state.message}
-        </p>
-      ) : null}
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div>
-          <label htmlFor="q-name" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-            Full name *
-          </label>
+    <EnquiryForm action={submitQuoteAction} submitLabel="Submit quote request">
+      {(errors) => (
+        <>
+          {fromCart && (
+            <div className="border border-line bg-fog p-5">
+              <div className="flex justify-between gap-3">
+                <h2 className="font-semibold">Your selected items</h2>
+                <Link href="/cart" className="text-sm underline">
+                  Edit cart
+                </Link>
+              </div>
+              {selected.length ? (
+                <ul className="mt-3 divide-y divide-line text-sm">
+                  {selected.map((item) => (
+                    <li
+                      key={item.slug}
+                      className="flex justify-between gap-4 py-2"
+                    >
+                      <span>{item.name}</span>
+                      <span className="shrink-0 font-semibold">
+                        × {item.quantity}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-sm text-mute">
+                  Your cart is empty. You can request a quote by category below.
+                </p>
+              )}
+              {errors.cartItems && (
+                <p role="alert" className="mt-2 text-sm text-brand">
+                  {errors.cartItems}
+                </p>
+              )}
+            </div>
+          )}
+          {selected.length > 0 && (
+            <input
+              type="hidden"
+              name="cartItems"
+              value={JSON.stringify(
+                selected.map(({ slug, quantity }) => ({ slug, quantity }))
+              )}
+            />
+          )}
           <input
-            id="q-name"
-            name="name"
-            type="text"
-            required
-            className="mt-2 h-11 w-full rounded-[2px] border border-line bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
+            type="hidden"
+            name="productSlug"
+            value={initialProductSlug ?? ""}
           />
-          {err.name ? <p className="mt-1 text-xs text-brand">{err.name}</p> : null}
-        </div>
-
-        <div>
-          <label htmlFor="q-org" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-            Organisation *
-          </label>
-          <input
-            id="q-org"
-            name="organisation"
-            type="text"
-            required
-            className="mt-2 h-11 w-full rounded-[2px] border border-line bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          />
-          {err.organisation ? (
-            <p className="mt-1 text-xs text-brand">{err.organisation}</p>
-          ) : null}
-        </div>
-
-        <div>
-          <label htmlFor="q-email" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-            Email *
-          </label>
-          <input
-            id="q-email"
-            name="email"
-            type="email"
-            required
-            className="mt-2 h-11 w-full rounded-[2px] border border-line bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          />
-          {err.email ? <p className="mt-1 text-xs text-brand">{err.email}</p> : null}
-        </div>
-
-        <div>
-          <label htmlFor="q-phone" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-            Phone *
-          </label>
-          <input
-            id="q-phone"
-            name="phone"
-            type="tel"
-            defaultValue="+234 "
-            required
-            className="mt-2 h-11 w-full rounded-[2px] border border-line bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          />
-          {err.phone ? <p className="mt-1 text-xs text-brand">{err.phone}</p> : null}
-        </div>
-
-        <div>
-          <label htmlFor="q-category" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-            Product category *
-          </label>
-          <select
-            id="q-category"
-            name="category"
-            required
-            className="mt-2 h-11 w-full rounded-[2px] border border-line bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            <option value="">Select a category</option>
-            {categories
-              .filter((c) => c.slug !== "all-products")
-              .map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.name}
-                </option>
-              ))}
-          </select>
-          {err.category ? (
-            <p className="mt-1 text-xs text-brand">{err.category}</p>
-          ) : null}
-        </div>
-
-        <div>
-          <label htmlFor="q-quantity" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-            Estimated quantity *
-          </label>
-          <input
-            id="q-quantity"
-            name="quantity"
-            type="number"
-            min={1}
-            defaultValue={50}
-            required
-            className="mt-2 h-11 w-full rounded-[2px] border border-line bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          />
-          {err.quantity ? (
-            <p className="mt-1 text-xs text-brand">{err.quantity}</p>
-          ) : null}
-        </div>
-      </div>
-
-      <fieldset>
-        <legend className="text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-          Customisation
-        </legend>
-        <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {CUSTOMISATION_OPTIONS.map((opt) => (
-            <label
-              key={opt}
-              className="flex h-11 items-center gap-3 border border-line bg-fog px-3 text-sm text-ink"
+          {initialProductName && (
+            <div className="border border-line bg-fog p-4 text-sm">
+              Requesting quote for <strong>{initialProductName}</strong>
+            </div>
+          )}
+          <div className="grid gap-5 sm:grid-cols-2">
+            <EnquiryField name="name" label="Full name *" errors={errors}>
+              <input
+                id="name"
+                name="name"
+                autoComplete="name"
+                required
+                maxLength={120}
+                className={enquiryInputClass}
+                aria-invalid={!!errors.name}
+              />
+            </EnquiryField>
+            <EnquiryField
+              name="organisation"
+              label="Organisation (optional)"
+              errors={errors}
             >
               <input
-                type="checkbox"
-                name="customisation"
-                value={opt}
-                className="h-4 w-4 accent-ink"
+                id="organisation"
+                name="organisation"
+                autoComplete="organization"
+                maxLength={160}
+                className={enquiryInputClass}
+                aria-invalid={!!errors.organisation}
               />
-              <span>{opt}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div>
-          <label htmlFor="q-state" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-            Delivery state *
-          </label>
-          <input
-            id="q-state"
-            name="deliveryState"
-            type="text"
-            placeholder="e.g. FCT Abuja"
-            required
-            className="mt-2 h-11 w-full rounded-[2px] border border-line bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          />
-          {err.deliveryState ? (
-            <p className="mt-1 text-xs text-brand">{err.deliveryState}</p>
-          ) : null}
-        </div>
-
-        <div>
-          <label htmlFor="q-logo" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-            Logo file (optional)
-          </label>
-          <input
-            id="q-logo"
-            name="logo"
-            type="file"
-            accept="image/*,.pdf,.svg"
-            className="mt-2 block w-full border border-line bg-paper px-3 py-2 text-xs text-mute file:mr-3 file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-xs file:font-semibold file:uppercase file:text-paper"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="q-message" className="block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
-          Requirements &amp; notes
-        </label>
-        <textarea
-          id="q-message"
-          name="message"
-          rows={4}
-          placeholder="Sizes, fabric weights, colours, or delivery timeline..."
-          className="mt-2 w-full rounded-[2px] border border-line bg-paper p-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand"
-        />
-      </div>
-
-      <Button type="submit" variant="dark" disabled={isPending}>
-        {isPending ? "Sending..." : "Request a quote"}
-      </Button>
-    </form>
+            </EnquiryField>
+            <EnquiryField name="email" label="Email *" errors={errors}>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+                className={enquiryInputClass}
+                aria-invalid={!!errors.email}
+              />
+            </EnquiryField>
+            <EnquiryField name="phone" label="Phone *" errors={errors}>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                required
+                maxLength={32}
+                placeholder="+234 …"
+                className={enquiryInputClass}
+                aria-invalid={!!errors.phone}
+              />
+            </EnquiryField>
+            {!selected.length && !initialProductSlug && (
+              <EnquiryField
+                name="category"
+                label="Product category *"
+                errors={errors}
+              >
+                <select
+                  id="category"
+                  name="category"
+                  required
+                  className={enquiryInputClass}
+                  aria-invalid={!!errors.category}
+                >
+                  <option value="">Select a category</option>
+                  {categories
+                    .filter((c) => c.slug !== "all-products")
+                    .map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.name}
+                      </option>
+                    ))}
+                </select>
+              </EnquiryField>
+            )}
+            {!selected.length && (
+              <EnquiryField name="quantity" label="Quantity *" errors={errors}>
+                <input
+                  id="quantity"
+                  name="quantity"
+                  type="number"
+                  min={1}
+                  max={99999}
+                  step={1}
+                  defaultValue={1}
+                  required
+                  className={enquiryInputClass}
+                  aria-invalid={!!errors.quantity}
+                />
+              </EnquiryField>
+            )}
+            <EnquiryField
+              name="deliveryState"
+              label="Delivery location *"
+              errors={errors}
+            >
+              <input
+                id="deliveryState"
+                name="deliveryState"
+                autoComplete="address-level2"
+                maxLength={180}
+                placeholder="City, state or country"
+                required
+                className={enquiryInputClass}
+                aria-invalid={!!errors.deliveryState}
+              />
+            </EnquiryField>
+          </div>
+          <fieldset>
+            <legend className="text-sm font-semibold">Customisation</legend>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              {options.map((option) => (
+                <label
+                  key={option}
+                  className="flex min-h-11 items-center gap-3 border border-line p-3 text-sm"
+                >
+                  <input
+                    type="checkbox"
+                    name="customisation"
+                    value={option}
+                    className="accent-ink"
+                  />
+                  {option}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <EnquiryField
+            name="message"
+            label="Additional requirements (optional)"
+            errors={errors}
+          >
+            <textarea
+              id="message"
+              name="message"
+              rows={5}
+              maxLength={800}
+              placeholder="Sizes, colours, artwork requirements or delivery deadline"
+              className={enquiryInputClass}
+              aria-invalid={!!errors.message}
+            />
+          </EnquiryField>
+          {errors.productSlug && (
+            <p role="alert" className="text-sm text-brand">
+              {errors.productSlug}
+            </p>
+          )}
+        </>
+      )}
+    </EnquiryForm>
   );
 }

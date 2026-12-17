@@ -43,3 +43,18 @@ Factory-direct industrial supplier website for **DLK Clothing Signatures Limited
 - The English Nigerian market uses `en-NG`. Add translated pages and reciprocal hreflang only after real language or regional alternatives exist.
 - The catalogue uses enquiries for purchases. Confirm prices, stock, condition, identifiers, shipping and returns before enabling merchant listings or submitting a shopping feed. The RSS feed syndicates the two existing press posts.
 - Review product specifications for generic listings and check the third-party search/AI provider crawler policies, indexing and citation visibility after launch. No placement or ranking is guaranteed.
+
+### Enquiry delivery
+
+The catalogue is quote-only. Cart quantities are included in quote enquiries. To enable direct website email delivery, configure the following server environment variables:
+
+- `RESEND_API_KEY` — an email-sending API key.
+- `DLK_ENQUIRY_FROM` — a verified sender address or name and address.
+- `DLK_ENQUIRY_TO` — the DLK enquiry inbox (defaults to the public contact email).
+- `NEXT_PUBLIC_DLK_WHATSAPP_NUMBER` — international digits (defaults to Precious, 2347039863757).
+
+Without email configuration or if delivery fails, visitors can review and send their prepared message via WhatsApp or email. Before launch, verify live inbox delivery, sender authentication, provider limits and spam protection at the hosting edge.
+
+## Laravel and MySQL migration
+
+The deployable PHP application is in [laravel/](laravel/). See the [Laravel and cPanel handoff](laravel/README.md) for local setup, administrator provisioning, frontend builds and shared-hosting deployment.

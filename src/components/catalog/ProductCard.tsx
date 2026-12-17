@@ -1,5 +1,6 @@
 "use client";
 
+import { useCart } from "@/lib/cart";
 import Link from "next/link";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import type { Product } from "@/lib/types";
@@ -10,9 +11,18 @@ type ProductCardProps = {
   showPrice?: boolean;
 };
 
-export function ProductCard({ product, categoryLabel, showPrice = true }: ProductCardProps) {
+export function ProductCard({
+  product,
+  categoryLabel,
+  showPrice = true,
+}: ProductCardProps) {
+  const { items, addItem } = useCart();
+  const quantity =
+    items.find((item) => item.slug === product.slug)?.quantity ?? 0;
   const tag =
-    categoryLabel ?? product.categorySlugs[0]?.replaceAll("-", " ") ?? "Product";
+    categoryLabel ??
+    product.categorySlugs[0]?.replaceAll("-", " ") ??
+    "Product";
 
   return (
     <article className="group relative flex flex-col">
@@ -40,12 +50,25 @@ export function ProductCard({ product, categoryLabel, showPrice = true }: Produc
       </Link>
 
       {showPrice && (
-        <Link
-          href={`/bulk-custom?product=${product.slug}`}
-          className="mt-1.5 self-start text-xs text-mute underline underline-offset-4 hover:text-ink"
-        >
-          Request a quote
-        </Link>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => addItem(product)}
+            className="min-h-11 border border-ink px-3 text-xs font-semibold hover:bg-ink hover:text-paper"
+            aria-label={`Add ${product.name} to cart`}
+          >
+            Add to cart
+          </button>
+          <Link
+            href={`/bulk-custom?product=${product.slug}`}
+            className="mt-1.5 self-start text-xs text-mute underline underline-offset-4 hover:text-ink"
+          >
+            Request a quote
+          </Link>
+          <span className="basis-full text-xs text-mute" aria-live="polite">
+            {quantity > 0 ? `${quantity} in cart` : "Price on request"}
+          </span>
+        </div>
       )}
     </article>
   );

@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Minus, Plus, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { useCart } from "@/lib/cart";
-import { usePriceVisibility } from "@/lib/auth";
-import { formatNgn } from "@/lib/format";
 
 type CartDrawerProps = {
   isOpen: boolean;
@@ -16,8 +14,6 @@ type CartDrawerProps = {
 
 export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const { items, totalCount, updateQuantity, removeItem } = useCart();
-  const { canViewPrices } = usePriceVisibility();
-  const [proceedClicked, setProceedClicked] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -74,7 +70,11 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 <Button href="/shop" variant="dark" onClick={onClose}>
                   Browse catalogue
                 </Button>
-                <Button href="/bulk-custom" variant="outline-dark" onClick={onClose}>
+                <Button
+                  href="/bulk-custom"
+                  variant="outline-dark"
+                  onClick={onClose}
+                >
                   Request a quote
                 </Button>
               </div>
@@ -92,13 +92,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                       >
                         {item.name}
                       </Link>
-                      <p className="mt-1 text-xs text-mute">
-                        {!canViewPrices
-                          ? "Login to see price"
-                          : item.priceNgn !== undefined
-                            ? formatNgn(item.priceNgn)
-                            : "Quote required"}
-                      </p>
+                      <p className="mt-1 text-xs text-mute">Price on request</p>
                     </div>
                     <button
                       type="button"
@@ -143,30 +137,18 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
         {items.length > 0 ? (
           <div className="border-t border-line p-6">
-            {proceedClicked ? (
-              <div className="mb-4 border border-line bg-fog p-3 text-xs text-ink">
-                Contact DLK for a quote on your selected items.
-              </div>
-            ) : null}
+            <p className="mt-4 text-sm text-mute">
+              DLK will confirm pricing, availability and delivery.
+            </p>
             <div className="flex flex-col gap-2">
-              {!proceedClicked ? (
-                <Button
-                  variant="dark"
-                  onClick={() => setProceedClicked(true)}
-                  className="w-full"
-                >
-                  Proceed
-                </Button>
-              ) : (
-                <Button
-                  href="/bulk-custom"
-                  variant="dark"
-                  onClick={onClose}
-                  className="w-full"
-                >
-                  Request a quote instead
-                </Button>
-              )}
+              <Button
+                href="/bulk-custom?cart=1"
+                variant="dark"
+                className="w-full"
+                onClick={onClose}
+              >
+                Request a quote
+              </Button>
               <Button
                 href="/cart"
                 variant="outline-dark"

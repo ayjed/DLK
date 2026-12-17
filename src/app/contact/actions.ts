@@ -1,46 +1,55 @@
 "use server";
 
-export type ContactFormState = {
-  status: "idle" | "error" | "success";
-  message?: string;
-  fieldErrors?: Record<string, string>;
-};
+import {
+  deliverEnquiry,
+  readField,
+  validateEmail,
+  validateField,
+  validatePhone,
+  validationError,
+  type EnquiryState,
+} from "@/lib/enquiry";
 
 export async function submitContactAction(
-  _prevState: ContactFormState,
-  formData: FormData
-): Promise<ContactFormState> {
-  const name = String(formData.get("name") ?? "").trim();
-  const email = String(formData.get("email") ?? "").trim();
-  const subject = String(formData.get("subject") ?? "").trim();
-  const message = String(formData.get("message") ?? "").trim();
+  _previous: EnquiryState,
+  form: FormData
+): Promise<EnquiryState> {
+  const name = readField(form, "name");
+  const email = readField(form, "email");
+  const phone = readField(form, "phone");
+  const company = readField(form, "organisation");
+  const subject = readField(form, "subject");
+  const message = readField(form, "message");
+  const errors: Record<string, string> = {};
 
-  const fieldErrors: Record<string, string> = {};
-  if (!name) fieldErrors.name = "Enter your name.";
-  if (!email || !email.includes("@"))
-    fieldErrors.email = "Enter a valid email address.";
-  if (!subject) fieldErrors.subject = "Enter a subject.";
-  if (!message) fieldErrors.message = "Enter your message.";
+  validateField(errors, "name", name, "your name", 120);
+  validateField(errors, "organisation", company, "organisation", 160, false);
+  if (!validateEmail(email)) errors.email = "Enter a valid email address.";
+  if (phone && !validatePhone(phone))
+    errors.phone = "Enter a valid phone number.";
+  validateField(errors, "subject", subject, "a subject", 150);
+  validateField(errors, "message", message, "your message", 1500);
+  if (Object.keys(errors).length) return validationError(errors);
+  if (readField(form, "website"))
+    return { status: "error", message: "Unable to process this request." };
 
-  if (Object.keys(fieldErrors).length > 0) {
-    return {
-      status: "error",
-      message: "Please fix the highlighted fields.",
-      fieldErrors,
-    };
-  }
-
-  // Phase 10 will wire email/WhatsApp delivery.
-  console.info("[ContactMessage]", {
-    name,
+  const body = [
+    "DLK contact enquiry",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    phone && `Phone: ${phone}`,
+    company && `Organisation: ${company}`,
+    `Subject: ${subject}`,
+    "",
+    message,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return deliverEnquiry(
+    "contact",
+    "DLK website contact enquiry",
+    body,
     email,
-    subject,
-    messageLength: message.length,
-  });
-
-  return {
-    status: "success",
-    message:
-      "Message received. Our team in Lugbe, Abuja will respond by email or phone.",
-  };
+    readField(form, "channel")
+  );
 }

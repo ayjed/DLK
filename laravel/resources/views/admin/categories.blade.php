@@ -1,0 +1,7 @@
+@extends('admin.layout')
+@section('title','Categories')
+@section('content')
+<h1>Categories</h1><p>Add categories and manage their display names. Existing paths are preserved.</p>
+<form class="panel" method="post" action="{{ route('admin.categories.store') }}">@csrf<h2>New category</h2><div class="fields"><label>Name<input required name="name"></label><label>URL slug<input required name="slug" pattern="[A-Za-z0-9_-]+"></label></div><label>Parent category<select name="parent_id"><option value="">Top level</option>@foreach($categories as $category)<option value="{{ $category->id }}">{{ $category->name }}</option>@endforeach</select></label><button>Add category</button></form>
+<div class="panel table-wrap"><table><thead><tr><th>Name</th><th>Path</th><th>Parent</th><th></th></tr></thead><tbody>@foreach($categories as $category)<tr><td><form id="category-{{ $category->id }}" method="post" action="{{ route('admin.categories.update',$category) }}">@csrf @method('PUT')<input name="name" aria-label="Category name" required value="{{ $category->name }}"><input type="hidden" name="slug" value="{{ $category->slug }}"><input type="hidden" name="parent_id" value="{{ $category->parent_id }}"></form></td><td>{{ $category->slug }}</td><td>{{ $category->parent?->name ?? 'Top level' }}</td><td><button form="category-{{ $category->id }}">Save</button></td></tr>@endforeach</tbody></table></div>
+@endsection

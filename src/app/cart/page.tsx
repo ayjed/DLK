@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -9,13 +8,9 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { useCart } from "@/lib/cart";
-import { usePriceVisibility } from "@/lib/auth";
-import { formatNgn } from "@/lib/format";
 
 export default function CartPage() {
   const { items, updateQuantity, removeItem, clearCart } = useCart();
-  const { canViewPrices } = usePriceVisibility();
-  const [proceedClicked, setProceedClicked] = useState(false);
 
   return (
     <main>
@@ -63,15 +58,7 @@ export default function CartPage() {
                           {item.name}
                         </Link>
                         <p className="mt-1 text-xs text-mute">
-                          {!canViewPrices ? (
-                            <Link href="/my-account" className="underline">
-                              Login to see price
-                            </Link>
-                          ) : item.priceNgn !== undefined ? (
-                            formatNgn(item.priceNgn)
-                          ) : (
-                            "Request a quote for pricing"
-                          )}
+                          Price on request
                         </p>
                       </div>
 
@@ -131,30 +118,18 @@ export default function CartPage() {
                   cart.
                 </p>
 
-                {proceedClicked ? (
-                  <p className="mt-4 border border-line bg-paper p-3 text-xs text-ink">
-                    Contact DLK for a quote on your selected items.
-                  </p>
-                ) : null}
+                <p className="mt-4 text-sm text-mute">
+                  DLK will confirm pricing, availability and delivery.
+                </p>
 
                 <div className="mt-6 flex flex-col gap-3">
-                  {!proceedClicked ? (
-                    <Button
-                      variant="dark"
-                      onClick={() => setProceedClicked(true)}
-                      className="w-full"
-                    >
-                      Proceed
-                    </Button>
-                  ) : (
-                    <Button
-                      href="/bulk-custom"
-                      variant="dark"
-                      className="w-full"
-                    >
-                      Request a quote instead
-                    </Button>
-                  )}
+                  <Button
+                    href="/bulk-custom?cart=1"
+                    variant="dark"
+                    className="w-full"
+                  >
+                    Request a quote
+                  </Button>
                   <Button
                     href="/shop"
                     variant="outline-dark"

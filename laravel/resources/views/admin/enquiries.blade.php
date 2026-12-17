@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','Enquiries')
+@section('content')
+<h1>Enquiries</h1><p>Review quote requests and contact messages submitted through the website.</p>
+<div class="panel table-wrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Request</th><th>Status</th></tr></thead><tbody>@forelse($enquiries as $enquiry)<tr><td>{{ $enquiry->reference }}<br><small>{{ $enquiry->created_at->format('Y-m-d H:i') }}</small></td><td>{{ $enquiry->name }}<br><a href="mailto:{{ $enquiry->email }}">{{ $enquiry->email }}</a><br>{{ $enquiry->phone }}</td><td><strong>{{ ucfirst($enquiry->kind) }} / {{ $enquiry->channel }}</strong><details><summary>View message</summary><pre>{{ $enquiry->message }}</pre></details></td><td><form method="post" action="{{ route('admin.enquiries.update',$enquiry) }}">@csrf @method('PATCH')<select name="status" aria-label="Enquiry status">@foreach(['new'=>'New','in_progress'=>'In progress','closed'=>'Closed'] as $status=>$label)<option value="{{ $status }}" @selected($enquiry->status===$status)>{{ $label }}</option>@endforeach</select><button>Save</button></form></td></tr>@empty<tr><td colspan="4">No enquiries yet.</td></tr>@endforelse</tbody></table><div class="pagination">{{ $enquiries->links() }}</div></div>
+@endsection

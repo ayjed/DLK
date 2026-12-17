@@ -1,0 +1,1256 @@
+{
+  "products": [
+    {
+      "slug": "fluorescent-hi-visibility-zip-front-coverall-yellow-green",
+      "name": "Safety Coverall",
+      "categorySlugs": [
+        "coverall-vests"
+      ],
+      "details": [
+        "Roomy fit worn over clothes",
+        "360° visibility",
+        "Seven pockets (two front, two hip, two chest, one rule-leg)",
+        "Four-needle band joins top and bottom, safety-stitch outseams, felled inseams",
+        "Side vent openings"
+      ],
+      "images": [
+        "/images/products/fluorescent-hi-visibility-zip-front-coverall-yellow-green.webp"
+      ],
+      "isNew": true,
+      "collections": [
+        "top-sellers"
+      ]
+    },
+    {
+      "slug": "safety-vest-reflective-vest-orange",
+      "name": "Safety Vest, Reflective (Orange)",
+      "categorySlugs": [
+        "coverall-vests"
+      ],
+      "details": [
+        "Reflective for day and night",
+        "Made to customer choices"
+      ],
+      "images": [
+        "/images/products/safety-vest-reflective-vest-orange.webp"
+      ],
+      "collections": [
+        "top-sellers"
+      ]
+    },
+    {
+      "slug": "fire-retardant-workwear-coverall",
+      "name": "Fire Retardant Workwear Coverall",
+      "categorySlugs": [
+        "coverall-vests"
+      ],
+      "details": [
+        "100% cotton twill",
+        "190 to 310 gsm",
+        "Colour per requirement",
+        "Logo embroidered or printed",
+        "Sizes S to XXXL"
+      ],
+      "images": [
+        "/images/products/fire-retardant-workwear-coverall.webp"
+      ],
+      "collections": [
+        "top-sellers"
+      ]
+    },
+    {
+      "slug": "work-protectives-wear",
+      "name": "Work Protective Wear",
+      "categorySlugs": [
+        "personal-protective-equipment-ppe"
+      ],
+      "images": [
+        "/images/products/work-protectives-wear.webp"
+      ]
+    },
+    {
+      "slug": "3-layer-beekeeping-jacket-bee-outfit-hat-ventilated-protectives-round-veil",
+      "name": "3-Layer Beekeeping Jacket with Round Veil",
+      "categorySlugs": [
+        "personal-protective-equipment-ppe"
+      ],
+      "details": [
+        "Ventilated",
+        "Three layers"
+      ],
+      "images": [
+        "/images/products/3-layer-beekeeping-jacket-bee-outfit-hat-ventilated-protectives-round-veil.webp"
+      ]
+    },
+    {
+      "slug": "disposable-hand-gloves-protect-your-hands-always",
+      "name": "Disposable Hand Gloves",
+      "categorySlugs": [
+        "personal-protective-equipment-ppe"
+      ],
+      "images": [
+        "/images/products/disposable-hand-gloves-protect-your-hands-always.webp"
+      ]
+    },
+    {
+      "slug": "sterilized-disposable-mask",
+      "name": "Sterilized Disposable Mask (Blue)",
+      "categorySlugs": [
+        "personal-protective-equipment-ppe",
+        "face-mask"
+      ],
+      "regulatory": "NAFDAC REG. NO: A3-100274",
+      "images": [
+        "/images/products/sterilized-disposable-mask.webp"
+      ],
+      "collections": [
+        "top-sellers"
+      ]
+    },
+    {
+      "slug": "lab-coats",
+      "name": "Lab Coats",
+      "categorySlugs": [
+        "medical-wears"
+      ],
+      "images": [
+        "/images/products/lab-coats.webp"
+      ]
+    },
+    {
+      "slug": "hotel-security-guard-uniform-for-man",
+      "name": "Hotel Security Guard Uniform (Men)",
+      "categorySlugs": [
+        "security-uniform"
+      ],
+      "images": [
+        "/images/products/hotel-security-guard-uniform-for-man.webp"
+      ]
+    },
+    {
+      "slug": "private-security-uniform-for-security-guard",
+      "name": "Private Security Guard Uniform",
+      "categorySlugs": [
+        "security-uniform"
+      ],
+      "images": [
+        "/images/products/private-security-uniform-for-security-guard.webp"
+      ],
+      "collections": [
+        "peak-picks"
+      ]
+    },
+    {
+      "slug": "immigration-sleeveless-v-neck-design",
+      "name": "Immigration Sleeveless V-Neck Sweater",
+      "categorySlugs": [
+        "paramilitary-uniforms"
+      ],
+      "details": [
+        "Customised for the NIS of Nigeria",
+        "V-neck, sleeveless",
+        "\"IMMIGRATION\" on the back, NIS logo embroidered on the front",
+        "50% wool, 50% acrylic"
+      ],
+      "images": [
+        "/images/products/immigration-sleeveless-v-neck-design.webp"
+      ],
+      "collections": [
+        "peak-picks"
+      ]
+    },
+    {
+      "slug": "dlk-sneakers",
+      "name": "DLK Sneakers",
+      "categorySlugs": [
+        "sneakers",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/dlk-sneakers.webp"
+      ]
+    },
+    {
+      "slug": "ladies-slippers",
+      "name": "Ladies Slippers",
+      "categorySlugs": [
+        "palms-sandals",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/ladies-slippers.webp"
+      ]
+    },
+    {
+      "slug": "adult-sandals",
+      "name": "Adult Sandals",
+      "categorySlugs": [
+        "palms-sandals",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/adult-sandals.webp"
+      ]
+    },
+    {
+      "slug": "men-palm",
+      "name": "Men's Palm Slippers",
+      "categorySlugs": [
+        "palms-sandals",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/men-palm.webp"
+      ]
+    },
+    {
+      "slug": "school-shoes-cortina",
+      "name": "School Shoes (Cortina)",
+      "categorySlugs": [
+        "children-shoes",
+        "school-shoes"
+      ],
+      "images": [
+        "/images/products/school-shoes-cortina-2.webp"
+      ]
+    },
+    {
+      "slug": "dlk-crocs-shoes-for-student-2023-edition",
+      "name": "DLK Crocs Easy Wear Rubber Shoes",
+      "categorySlugs": [
+        "casual-households-footwear",
+        "shoes-2",
+        "school-shoes"
+      ],
+      "details": [
+        "Rubber",
+        "Back strap",
+        "Suction grip",
+        "Anti-slip"
+      ],
+      "images": [
+        "/images/products/dlk-crocs-shoes-for-student-2023-edition.webp"
+      ],
+      "isNew": true
+    },
+    {
+      "slug": "officer-shoes-wet-look",
+      "name": "Officer Shoes (Wet Look)",
+      "categorySlugs": [
+        "cover-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/officer-shoes-wet-look.webp"
+      ],
+      "collections": [
+        "peak-picks"
+      ]
+    },
+    {
+      "slug": "mens-leather-moccasin",
+      "name": "Men's Leather Moccasin",
+      "categorySlugs": [
+        "shoes-2",
+        "cover-shoes"
+      ],
+      "images": [
+        "/images/products/mens-leather-moccasin.webp"
+      ]
+    },
+    {
+      "slug": "shoe-outsole-2",
+      "name": "Shoe Outsole",
+      "categorySlugs": [
+        "shoe-outsole",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/shoe-outsole-2.webp"
+      ]
+    },
+    {
+      "slug": "affordable-ladies-bags",
+      "name": "Affordable Ladies Bags",
+      "categorySlugs": [
+        "bags-2",
+        "ladies-bags"
+      ],
+      "images": [
+        "/images/products/affordable-ladies-bags.webp"
+      ]
+    },
+    {
+      "slug": "affordable-ladies-bags-2",
+      "name": "Affordable Ladies Bags (2)",
+      "categorySlugs": [
+        "bags-2",
+        "ladies-bags"
+      ],
+      "images": [
+        "/images/products/affordable-ladies-bags-2.webp"
+      ]
+    },
+    {
+      "slug": "african-ladies-bags",
+      "name": "African Ladies Bags",
+      "categorySlugs": [
+        "ladies-bags",
+        "bags-2"
+      ],
+      "images": [
+        "/images/products/african-ladies-bags.webp"
+      ]
+    },
+    {
+      "slug": "rain-boot",
+      "name": "Rain Boot",
+      "categorySlugs": [
+        "boots"
+      ],
+      "images": [
+        "/images/products/rain-boot.webp"
+      ]
+    },
+    {
+      "slug": "safety-rainboot",
+      "name": "Safety Rainboot",
+      "categorySlugs": [
+        "safety-boots"
+      ],
+      "images": [
+        "/images/industrial-boots.webp"
+      ]
+    },
+    {
+      "slug": "hard-hat",
+      "name": "Hard Hat",
+      "categorySlugs": [
+        "personal-protective-equipment-ppe"
+      ],
+      "images": [
+        "/images/products/hard-hat.webp"
+      ]
+    },
+    {
+      "slug": "safety-boots",
+      "name": "Safety Boot",
+      "categorySlugs": [
+        "safety-boots",
+        "boots"
+      ],
+      "images": [
+        "/images/products/safety-boots.webp"
+      ]
+    },
+    {
+      "slug": "dlk-desert-boots",
+      "name": "Brown Desert Boot",
+      "categorySlugs": [
+        "desert-boots",
+        "boots"
+      ],
+      "images": [
+        "/images/products/dlk-desert-boots.webp"
+      ]
+    },
+    {
+      "slug": "safety-vest-reflective-vest-green",
+      "name": "Safety Vest – Reflective Vest Green",
+      "categorySlugs": [
+        "coverall-vests"
+      ],
+      "images": [
+        "/images/products/safety-vest-reflective-vest-green.webp"
+      ]
+    },
+    {
+      "slug": "medium-size-lunch-bag",
+      "name": "Lunch Bag for School Pupils",
+      "categorySlugs": [
+        "school-bags",
+        "bags-2"
+      ],
+      "images": [
+        "/images/products/medium-size-lunch-bag.webp"
+      ]
+    },
+    {
+      "slug": "high-school-matriculation-gown-blue",
+      "name": "High School Matriculation Gown Blue",
+      "categorySlugs": [
+        "school-uniforms"
+      ],
+      "images": [
+        "/images/products/high-school-matriculation-gown-blue.webp"
+      ]
+    },
+    {
+      "slug": "high-school-matriculation-gown-black",
+      "name": "High School Matriculation Gown Black",
+      "categorySlugs": [
+        "school-uniforms"
+      ],
+      "images": [
+        "/images/products/high-school-matriculation-gown-black.webp"
+      ]
+    },
+    {
+      "slug": "beauty-scrubs-womens-salon-uniform",
+      "name": "Beauty Scrubs Women’s Salon Uniform",
+      "categorySlugs": [
+        "garments"
+      ],
+      "images": [
+        "/images/products/beauty-scrubs-womens-salon-uniform.webp"
+      ]
+    },
+    {
+      "slug": "new-style-doctor-use-medical-uniforms",
+      "name": "New Style Doctor Use Medical Uniforms",
+      "categorySlugs": [
+        "medical-wears"
+      ],
+      "images": [
+        "/images/products/new-style-doctor-use-medical-uniforms.webp"
+      ]
+    },
+    {
+      "slug": "waiter-coats-top-work-wear-for-hotel-restaurant",
+      "name": "Waiter Coats Top Work Wear For Hotel Restaurant",
+      "categorySlugs": [
+        "hotel-industry-wears"
+      ],
+      "images": [
+        "/images/products/waiter-coats-top-work-wear-for-hotel-restaurant.webp"
+      ]
+    },
+    {
+      "slug": "chef-apparel-top-work-wear-for-hotel-restaurant",
+      "name": "Chef Apparel Top Work Wear For Hotel Restaurant",
+      "categorySlugs": [
+        "hotel-industry-wears"
+      ],
+      "images": [
+        "/images/products/chef-apparel-top-work-wear-for-hotel-restaurant.webp"
+      ]
+    },
+    {
+      "slug": "summer-stylish-leather-handmade-moccasin-suede-shoes",
+      "name": "Summer stylish leather handmade moccasin suede shoes",
+      "categorySlugs": [
+        "cover-shoes"
+      ],
+      "images": [
+        "/images/products/summer-stylish-leather-handmade-moccasin-suede-shoes.webp"
+      ]
+    },
+    {
+      "slug": "children-sneakers-kids-casual-shoes-white",
+      "name": "Children Sneakers Kids Casual Shoes White",
+      "categorySlugs": [
+        "children-shoes"
+      ],
+      "images": [
+        "/images/products/children-sneakers-kids-casual-shoes-white.webp"
+      ]
+    },
+    {
+      "slug": "converse-lifestyle-white-casual-shoes",
+      "name": "Converse Lifestyle White Casual Shoes",
+      "categorySlugs": [
+        "converse"
+      ],
+      "images": [
+        "/images/products/converse-lifestyle-white-casual-shoes.webp"
+      ]
+    },
+    {
+      "slug": "converse-sneakers-black",
+      "name": "Converse Sneakers – Black",
+      "categorySlugs": [
+        "converse"
+      ],
+      "images": [
+        "/images/products/converse-sneakers-black.webp"
+      ]
+    },
+    {
+      "slug": "military-navy-combat-uniform-tactical",
+      "name": "Military Navy Combat Uniform Tactical",
+      "categorySlugs": [
+        "garments"
+      ],
+      "images": [
+        "/images/products/military-navy-combat-uniform-tactical.webp"
+      ]
+    },
+    {
+      "slug": "gynaecological-elbow-surgical-glove-long",
+      "name": "Gynaecological Elbow Surgical Glove Long",
+      "categorySlugs": [
+        "medical-wears"
+      ],
+      "images": [
+        "/images/products/gynaecological-elbow-surgical-glove-long.webp"
+      ]
+    },
+    {
+      "slug": "black-child-shiny-cap-gown-tassel-package",
+      "name": "Black Child Shiny Cap, Gown & Tassel Package",
+      "categorySlugs": [
+        "school-uniforms"
+      ],
+      "images": [
+        "/images/products/black-child-shiny-cap-gown-tassel-package.webp"
+      ]
+    },
+    {
+      "slug": "light-green-leather-jungle-boots-with-tpr-soft-leather-insoles-for-men",
+      "name": "Light Green Leather Jungle Boots with TPR & Soft Leather Insoles for Men",
+      "categorySlugs": [
+        "boots"
+      ],
+      "images": [
+        "/images/products/light-green-leather-jungle-boots-with-tpr-soft-leather-insoles-for-men.webp"
+      ]
+    },
+    {
+      "slug": "school-bags-for-teenagers-boys",
+      "name": "School bags for teenagers boys",
+      "categorySlugs": [
+        "school-bags"
+      ],
+      "images": [
+        "/images/products/school-bags-for-teenagers-boys.webp"
+      ]
+    },
+    {
+      "slug": "swiss-polo-luggage-bags-set-of-3",
+      "name": "Swiss Polo Luggage Bags – Set Of 3",
+      "categorySlugs": [
+        "luggage-bags"
+      ],
+      "images": [
+        "/images/products/swiss-polo-luggage-bags-set-of-3.webp"
+      ]
+    },
+    {
+      "slug": "love-sparkles-100-cotton-drawstring-bags",
+      "name": "Love & Sparkles 100% Cotton Drawstring Bags",
+      "categorySlugs": [
+        "drawstring-bags"
+      ],
+      "images": [
+        "/images/products/love-sparkles-100-cotton-drawstring-bags.webp"
+      ]
+    },
+    {
+      "slug": "nylon-drawstring-bag",
+      "name": "Nylon Drawstring Bag",
+      "categorySlugs": [
+        "drawstring-bags"
+      ],
+      "images": [
+        "/images/products/nylon-drawstring-bag.webp"
+      ]
+    },
+    {
+      "slug": "school-shoes-3",
+      "name": "School Shoes",
+      "categorySlugs": [
+        "school-shoes"
+      ],
+      "images": [
+        "/images/products/school-shoes-3.webp"
+      ]
+    },
+    {
+      "slug": "dlk-mini-intelligent-disinfectant-stand",
+      "name": "DLK (Mini) Intelligent Disinfectant Stand",
+      "categorySlugs": [
+        "others"
+      ],
+      "images": [
+        "/images/products/dlk-mini-intelligent-disinfectant-stand.webp"
+      ]
+    },
+    {
+      "slug": "dlk-premium-intelligent-disinfectant-stand",
+      "name": "DLK (Premium) Intelligent Disinfectant Stand",
+      "categorySlugs": [
+        "others"
+      ],
+      "images": [
+        "/images/products/dlk-premium-intelligent-disinfectant-stand.webp"
+      ]
+    },
+    {
+      "slug": "dlk-a-class-intelligent-disinfection-channel",
+      "name": "DLK (A Class) Intelligent Disinfection Channel",
+      "categorySlugs": [
+        "others"
+      ],
+      "images": [
+        "/images/products/dlk-a-class-intelligent-disinfection-channel.webp"
+      ]
+    },
+    {
+      "slug": "school-shoes-2",
+      "name": "School Shoes",
+      "categorySlugs": [
+        "school-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/school-shoes-2.webp"
+      ]
+    },
+    {
+      "slug": "school-shoes",
+      "name": "School Shoes",
+      "categorySlugs": [
+        "school-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/school-shoes.webp"
+      ]
+    },
+    {
+      "slug": "sneakers",
+      "name": "Sneakers",
+      "categorySlugs": [
+        "sneakers",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/sneakers.webp"
+      ]
+    },
+    {
+      "slug": "shoe-outsole",
+      "name": "Shoe Outsole",
+      "categorySlugs": [
+        "shoe-outsole",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/shoe-outsole.webp"
+      ]
+    },
+    {
+      "slug": "men-palm-2",
+      "name": "Men Palm",
+      "categorySlugs": [
+        "palms-sandals"
+      ],
+      "images": [
+        "/images/products/men-palm-2.webp"
+      ]
+    },
+    {
+      "slug": "dlk-rubber-slippers-2",
+      "name": "DLK Rubber Slippers",
+      "categorySlugs": [
+        "casual-households-footwear"
+      ],
+      "images": [
+        "/images/products/dlk-rubber-slippers-2.webp"
+      ]
+    },
+    {
+      "slug": "school-gown",
+      "name": "School Gown",
+      "categorySlugs": [
+        "school-uniforms"
+      ],
+      "images": [
+        "/images/products/school-gown.webp"
+      ]
+    },
+    {
+      "slug": "school-uniform",
+      "name": "School Uniform",
+      "categorySlugs": [
+        "school-uniforms"
+      ],
+      "images": [
+        "/images/products/school-uniform.webp"
+      ]
+    },
+    {
+      "slug": "school-shorts-2",
+      "name": "School Shorts",
+      "categorySlugs": [
+        "school-uniforms"
+      ],
+      "images": [
+        "/images/products/school-shorts-2.webp"
+      ]
+    },
+    {
+      "slug": "men-work-shoes-2",
+      "name": "Men Work Shoes",
+      "categorySlugs": [
+        "cover-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/men-work-shoes-2.webp"
+      ]
+    },
+    {
+      "slug": "men-work-shoes-3",
+      "name": "Men Work Shoes",
+      "categorySlugs": [
+        "cover-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/men-work-shoes-3.webp"
+      ]
+    },
+    {
+      "slug": "safety-boots-2",
+      "name": "Safety Boots",
+      "categorySlugs": [
+        "safety-boots",
+        "boots"
+      ],
+      "images": [
+        "/images/products/safety-boots-2.webp"
+      ]
+    },
+    {
+      "slug": "dlk-desert-boots-3",
+      "name": "DLK Desert Boots",
+      "categorySlugs": [
+        "desert-boots",
+        "boots"
+      ],
+      "images": [
+        "/images/products/dlk-desert-boots-3.webp"
+      ]
+    },
+    {
+      "slug": "dlk-desert-boots-5",
+      "name": "DLK Desert Boots",
+      "categorySlugs": [
+        "desert-boots",
+        "boots"
+      ],
+      "images": [
+        "/images/products/dlk-desert-boots-5.webp"
+      ]
+    },
+    {
+      "slug": "dlk-desert-boots-4",
+      "name": "DLK Desert Boots",
+      "categorySlugs": [
+        "desert-boots",
+        "boots"
+      ],
+      "images": [
+        "/images/products/dlk-desert-boots-4.webp"
+      ]
+    },
+    {
+      "slug": "dlk-desert-boots-2",
+      "name": "DLK Desert Boots",
+      "categorySlugs": [
+        "desert-boots",
+        "boots"
+      ],
+      "images": [
+        "/images/products/dlk-desert-boots-2.webp"
+      ]
+    },
+    {
+      "slug": "dlk-medium-luggage-bags",
+      "name": "DLK Medium Luggage Bags",
+      "categorySlugs": [
+        "luggage-bags",
+        "bags-2"
+      ],
+      "images": [
+        "/images/products/dlk-medium-luggage-bags.webp"
+      ]
+    },
+    {
+      "slug": "african-ladies-bags-3",
+      "name": "African Ladies Bags",
+      "categorySlugs": [
+        "ladies-bags",
+        "bags-2"
+      ],
+      "images": [
+        "/images/products/african-ladies-bags-3.webp"
+      ]
+    },
+    {
+      "slug": "african-ladies-bags-2",
+      "name": "African Ladies Bags",
+      "categorySlugs": [
+        "ladies-bags",
+        "bags-2"
+      ],
+      "images": [
+        "/images/products/african-ladies-bags-2.webp"
+      ]
+    },
+    {
+      "slug": "dlk-multipurpose-bag",
+      "name": "DLK Multipurpose Bag",
+      "categorySlugs": [
+        "school-bags",
+        "bags-2"
+      ],
+      "images": [
+        "/images/products/dlk-multipurpose-bag.webp"
+      ]
+    },
+    {
+      "slug": "men-shoes-2",
+      "name": "Men Shoes",
+      "categorySlugs": [
+        "cover-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/men-shoes-2.webp"
+      ]
+    },
+    {
+      "slug": "children-shoes-2",
+      "name": "Children Shoes",
+      "categorySlugs": [
+        "children-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/children-shoes-2.webp"
+      ]
+    },
+    {
+      "slug": "school-shoes-cortina-2",
+      "name": "School Shoes (Cortina)",
+      "categorySlugs": [
+        "school-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/school-shoes-cortina-2.webp"
+      ]
+    },
+    {
+      "slug": "flare-sleeve-bodycon-dress",
+      "name": "Flare Sleeve Bodycon Dress",
+      "categorySlugs": [
+        "gents-ladies-fashion"
+      ],
+      "images": [
+        "/images/products/flare-sleeve-bodycon-dress.webp"
+      ]
+    },
+    {
+      "slug": "nysc-boots",
+      "name": "Nysc Boots",
+      "categorySlugs": [
+        "boots"
+      ],
+      "images": [
+        "/images/products/nysc-boots.webp"
+      ]
+    },
+    {
+      "slug": "dlk-slippers",
+      "name": "DLK Ladies Slippers",
+      "categorySlugs": [
+        "gents-ladies-fashion"
+      ],
+      "images": [
+        "/images/products/dlk-slippers.webp"
+      ]
+    },
+    {
+      "slug": "dlk-leather-slip-on",
+      "name": "DLK Leather Slip ON",
+      "categorySlugs": [
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/dlk-leather-slip-on.webp"
+      ]
+    },
+    {
+      "slug": "dlk-polo",
+      "name": "DLK Polo",
+      "categorySlugs": [
+        "garments"
+      ],
+      "images": [
+        "/images/products/dlk-polo.webp"
+      ]
+    },
+    {
+      "slug": "factory-shoe",
+      "name": "DLK Factory Shoe",
+      "categorySlugs": [
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/factory-shoe.webp"
+      ]
+    },
+    {
+      "slug": "sterilized-disposable-mask-black",
+      "name": "Sterilized Disposable Mask [Black]",
+      "categorySlugs": [
+        "personal-protective-equipment-ppe"
+      ],
+      "images": [
+        "/images/products/sterilized-disposable-mask-black.webp"
+      ]
+    },
+    {
+      "slug": "school-gowns",
+      "name": "School Gowns",
+      "categorySlugs": [
+        "school-uniforms"
+      ],
+      "images": [
+        "/images/products/school-gowns.webp"
+      ]
+    },
+    {
+      "slug": "school-shorts",
+      "name": "School Shorts",
+      "categorySlugs": [
+        "school-uniforms"
+      ],
+      "images": [
+        "/images/products/school-shorts.webp"
+      ]
+    },
+    {
+      "slug": "men-work-shoes",
+      "name": "Men Work Shoes",
+      "categorySlugs": [
+        "cover-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/men-work-shoes.webp"
+      ]
+    },
+    {
+      "slug": "officer-shoes-leather",
+      "name": "Officer Shoes (Leather)",
+      "categorySlugs": [
+        "cover-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/officer-shoes-leather.webp"
+      ]
+    },
+    {
+      "slug": "fancy-ladies-bag",
+      "name": "Fancy Ladies Bag",
+      "categorySlugs": [
+        "ladies-bags"
+      ],
+      "images": [
+        "/images/products/fancy-ladies-bag.webp"
+      ]
+    },
+    {
+      "slug": "african-multipurpose-bags",
+      "name": "African Multipurpose Bag",
+      "categorySlugs": [
+        "lunch-bags",
+        "bags-2"
+      ],
+      "images": [
+        "/images/products/african-multipurpose-bags.webp"
+      ]
+    },
+    {
+      "slug": "men-shoes",
+      "name": "Men Shoes",
+      "categorySlugs": [
+        "cover-shoes",
+        "shoes-2"
+      ],
+      "images": [
+        "/images/products/men-shoes.webp"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "slug": "all-products",
+      "name": "All Products"
+    },
+    {
+      "slug": "bags-2",
+      "name": "Bags",
+      "children": [
+        {
+          "slug": "ladies-bags",
+          "name": "Ladies Fashion Bags",
+          "parentSlug": "bags-2"
+        },
+        {
+          "slug": "drawstring-bags",
+          "name": "Laptop and Conference Bags",
+          "parentSlug": "bags-2"
+        },
+        {
+          "slug": "luggage-bags",
+          "name": "Luggage Bags & Travel Bags",
+          "parentSlug": "bags-2"
+        },
+        {
+          "slug": "lunch-bags",
+          "name": "Lunch Bags",
+          "parentSlug": "bags-2"
+        },
+        {
+          "slug": "school-bags",
+          "name": "School Bags",
+          "parentSlug": "bags-2"
+        },
+        {
+          "slug": "wallets",
+          "name": "Tools Bag",
+          "parentSlug": "bags-2"
+        },
+        {
+          "slug": "other-bags",
+          "name": "Other Bags",
+          "parentSlug": "bags-2"
+        }
+      ]
+    },
+    {
+      "slug": "footwear",
+      "name": "Footwear",
+      "children": [
+        {
+          "slug": "boots",
+          "name": "Boots",
+          "parentSlug": "footwear",
+          "children": [
+            {
+              "slug": "desert-boots",
+              "name": "Military Boots",
+              "parentSlug": "boots"
+            },
+            {
+              "slug": "safety-boots",
+              "name": "Safety Boots",
+              "parentSlug": "boots"
+            },
+            {
+              "slug": "other-boots",
+              "name": "Other Boots",
+              "parentSlug": "boots"
+            }
+          ]
+        },
+        {
+          "slug": "shoe-outsole",
+          "name": "Shoe Outsole",
+          "parentSlug": "footwear"
+        },
+        {
+          "slug": "shoes-2",
+          "name": "Shoes",
+          "parentSlug": "footwear",
+          "children": [
+            {
+              "slug": "casual-households-footwear",
+              "name": "Casuals & Household Footwear",
+              "parentSlug": "shoes-2"
+            },
+            {
+              "slug": "converse",
+              "name": "Converse",
+              "parentSlug": "shoes-2"
+            },
+            {
+              "slug": "cover-shoes",
+              "name": "Cover Shoes",
+              "parentSlug": "shoes-2"
+            },
+            {
+              "slug": "palms-sandals",
+              "name": "Palms & Sandals",
+              "parentSlug": "shoes-2"
+            },
+            {
+              "slug": "school-shoes",
+              "name": "School Shoes",
+              "parentSlug": "shoes-2",
+              "children": [
+                {
+                  "slug": "children-shoes",
+                  "name": "Children Shoes",
+                  "parentSlug": "school-shoes"
+                }
+              ]
+            },
+            {
+              "slug": "sneakers",
+              "name": "Sneakers",
+              "parentSlug": "shoes-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "garments",
+      "name": "Garments",
+      "children": [
+        {
+          "slug": "school-uniforms",
+          "name": "School Uniforms",
+          "parentSlug": "garments"
+        },
+        {
+          "slug": "sportswear",
+          "name": "Sportswear",
+          "parentSlug": "garments"
+        },
+        {
+          "slug": "service-uniforms",
+          "name": "Service Uniforms",
+          "parentSlug": "garments",
+          "children": [
+            {
+              "slug": "paramilitary-uniforms",
+              "name": "Paramilitary Uniforms",
+              "parentSlug": "service-uniforms"
+            },
+            {
+              "slug": "security-uniform",
+              "name": "Security Uniform",
+              "parentSlug": "service-uniforms"
+            }
+          ]
+        },
+        {
+          "slug": "occupational-wears",
+          "name": "Safety & Occupational Wears",
+          "parentSlug": "garments"
+        },
+        {
+          "slug": "other-garment",
+          "name": "Other Garment",
+          "parentSlug": "garments"
+        }
+      ]
+    },
+    {
+      "slug": "gents-ladies-fashion",
+      "name": "Gents & Ladies Fashion"
+    },
+    {
+      "slug": "hotel-industry-wears",
+      "name": "Hotel Industry Wears"
+    },
+    {
+      "slug": "others",
+      "name": "Other DLK Specials"
+    },
+    {
+      "slug": "personal-protective-equipment-ppe",
+      "name": "Personal Protective Equipment (PPE)",
+      "children": [
+        {
+          "slug": "coverall-vests",
+          "name": "Coveralls & Vests",
+          "parentSlug": "personal-protective-equipment-ppe"
+        },
+        {
+          "slug": "medical-wears",
+          "name": "Medical Wears",
+          "parentSlug": "personal-protective-equipment-ppe"
+        }
+      ]
+    },
+    {
+      "slug": "face-mask",
+      "name": "Face Mask"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "vp-osinbajo-visits-to-dlk-clothing-signature-limited",
+      "title": "Vice President Osinbajo visits DLK Clothing Signatures",
+      "date": "2022-05-12",
+      "summary": "Vice President Yemi Osinbajo visited DLK Clothing Signatures Limited in Lugbe, Abuja.",
+      "body": "DLK published news of the visit on 12 May 2022. The visit took place at its manufacturing facility in Lugbe, Abuja."
+    },
+    {
+      "slug": "dlk-exhibiting-at-intra-africa-trade-fair",
+      "title": "DLK Exhibiting at Intra Africa Trade Fair",
+      "date": "2022-04-04",
+      "summary": "DLK Clothing Signatures Limited exhibited its Nigerian-manufactured garments, PPE and footwear at the Intra-Africa Trade Fair.",
+      "body": "DLK featured its manufacturing business at the Intra-African Trade Fair. The company published its exhibition update on 4 April 2022."
+    }
+  ],
+  "collections": [
+    {
+      "slug": "peak-picks",
+      "name": "Peak Picks",
+      "description": "Hand-selected uniforms, officer footwear and safety gear.",
+      "imageSlot": "col-peak-picks",
+      "productSlugs": [
+        "safety-boots",
+        "private-security-uniform-for-security-guard",
+        "immigration-sleeveless-v-neck-design",
+        "officer-shoes-wet-look"
+      ]
+    },
+    {
+      "slug": "top-sellers",
+      "name": "Worksite Essentials",
+      "description": "Core PPE coveralls, reflective vests and disposable masks.",
+      "imageSlot": "col-top-sellers",
+      "productSlugs": [
+        "fluorescent-hi-visibility-zip-front-coverall-yellow-green",
+        "safety-vest-reflective-vest-orange",
+        "fire-retardant-workwear-coverall",
+        "sterilized-disposable-mask"
+      ]
+    }
+  ],
+  "site": {
+    "legalName": "DLK Clothing Signatures Limited",
+    "divisionOf": "DLK Resources LTD",
+    "description": "A Garment, PPE, Shoe and Outsole manufacturing company with factories located in Lugbe, Abuja.",
+    "address": "Plot A345, Emeka Nwafor Street, Near Setraco Quarters, Aco Amac Estate, Sabon Lugbe, Airport Road, Abuja.",
+    "phone": "+234 703 986 3757",
+    "email": "dlkcs.info@gmail.com",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.shopdlk.app",
+    "appStoreUrl": "https://apps.apple.com/us/app/dlk-clothing-signatures/id1569447907"
+  },
+  "contacts": [
+    {
+      "name": "Precious",
+      "phone": "+234 703 986 3757"
+    },
+    {
+      "name": "Nkiru",
+      "phone": "+234 706 113 8610"
+    },
+    {
+      "name": "Saliu",
+      "phone": "+234 916 306 8397"
+    }
+  ]
+}

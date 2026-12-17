@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { ContactForm } from "@/components/forms/ContactForm";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { SITE_INFO, SUPPORT_CONTACTS } from "@/data/site";
@@ -9,7 +10,7 @@ import { SITE_INFO, SUPPORT_CONTACTS } from "@/data/site";
 export const metadata: Metadata = pageMetadata(
   "Contact Us | DLK Clothing Signatures",
   "Contact DLK Clothing Signatures Limited in Lugbe, Abuja for factory-direct orders and enquiries.",
-  "/contact",
+  "/contact"
 );
 
 export default function ContactPage() {
@@ -26,24 +27,48 @@ export default function ContactPage() {
 
           <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <div>
-              <h2 className="font-display text-xl font-bold">Speak with DLK</h2>
-              <p className="mt-3 text-sm text-mute">For product enquiries, custom orders or help with an existing order, call or email our Abuja team.</p>
-              <ul className="mt-5 divide-y divide-line border-y border-line">
-                {SUPPORT_CONTACTS.map(({ name, phone }) => (
-                  <li key={name} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
-                    <span className="font-semibold">{name}</span>
-                    <a href={`tel:${phone.replaceAll(" ", "")}`} className="underline underline-offset-4">
-                      {phone}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5">
-                <Button href={`mailto:${SITE_INFO.email}`}>Email DLK</Button>
-              </div>
+              <h2 className="mb-5 font-display text-xl font-bold">
+                Send an enquiry
+              </h2>
+              <ContactForm />
             </div>
-
             <div className="space-y-6">
+              <div>
+                <h2 className="font-display text-xl font-bold">
+                  Speak with DLK
+                </h2>
+                <p className="mt-3 text-sm text-mute">
+                  For product enquiries, custom orders or help with an existing
+                  order, call or email our Abuja team.
+                </p>
+                <ul className="mt-5 divide-y divide-line border-y border-line">
+                  {SUPPORT_CONTACTS.map(({ name, phone }) => (
+                    <li
+                      key={name}
+                      className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+                    >
+                      <span className="font-semibold">{name}</span>
+                      <a
+                        href={`tel:${phone.replaceAll(" ", "")}`}
+                        className="underline underline-offset-4"
+                      >
+                        {phone}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5">
+                  <Button href={`mailto:${SITE_INFO.email}`}>Email DLK</Button>{" "}
+                  <Button
+                    href="https://wa.me/2347039863757"
+                    variant="outline-dark"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp Precious
+                  </Button>
+                </div>
+              </div>
               <div className="border border-line bg-fog p-6">
                 <h2 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">
                   Factory address
