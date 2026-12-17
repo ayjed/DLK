@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { SITE_INFO } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | DLK Clothing Signatures",
-  description: "Privacy policy for DLK Clothing Signatures Limited.",
-  alternates: { canonical: "/privacy-policy" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Privacy Policy | DLK Clothing Signatures",
+  "Privacy policy for DLK Clothing Signatures Limited.",
+  "/privacy-policy",
+);
 
 export default function PrivacyPolicyPage() {
   return (

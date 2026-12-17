@@ -15,7 +15,7 @@ export function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
       id="desktop-product-categories"
       role="region"
       aria-label="Product categories"
-      className="absolute inset-x-0 top-full z-40 border-b border-line bg-paper"
+      className="absolute inset-x-0 top-full z-40 border-b border-[#d6cabb] bg-[#fcf8f2] shadow-xl motion-safe:animate-[home-intro-enter_250ms_ease-out_both]"
     >
       <Container className="py-8">
         <div className="grid grid-cols-4 gap-8">

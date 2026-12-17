@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -9,6 +9,7 @@ import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { CATEGORY_TREE } from "@/data/categories";
 import { productService } from "@/lib/product-service";
 import type { Category } from "@/lib/types";
+import { pageMetadata, buildBreadcrumbJsonLd, buildCollectionJsonLd, serializeJsonLd } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string[] }>;
@@ -21,7 +22,7 @@ function collectCategoryParams(
   const result: { slug: string[] }[] = [];
   for (const node of nodes) {
     const path = [...prefix, node.slug];
-    result.push({ slug: path });
+    if (node.slug !== "all-products") result.push({ slug: path });
     if (node.children) {
       result.push(...collectCategoryParams(node.children, path));
     }
@@ -41,11 +42,18 @@ export async function generateMetadata({
   const category = await productService.getCategoryBySlug(leafSlug);
   if (!category) return { title: "Category Not Found" };
 
-  return {
-    title: `${category.name} | DLK Clothing Signatures`,
-    description: `Browse ${category.name} manufactured by DLK Clothing Signatures Limited in Lugbe, Abuja.`,
-    alternates: { canonical: `/product-category/${slug.join("/")}` },
-  };
+  const [ancestry, products] = await Promise.all([
+    productService.getCategoryAncestry(leafSlug),
+    productService.getProductsByCategory(leafSlug),
+  ]);
+  const canonical = leafSlug === "all-products" ? "/shop" : `/product-category/${ancestry.map(c => c.slug).join("/")}`;
+  return pageMetadata(
+    `${category.name} | DLK Clothing Signatures`,
+    `Browse ${category.name} in the DLK catalogue. Contact our Abuja team for availability, bulk supply and custom orders.`,
+    canonical,
+    products[0]?.images[0],
+    products.length > 0,
+  );
 }
 
 async function CategoryContent({ params }: PageProps) {
@@ -58,6 +66,12 @@ async function CategoryContent({ params }: PageProps) {
     productService.getCategoryAncestry(leafSlug),
     productService.getProductsByCategory(leafSlug),
   ]);
+  if (leafSlug === "all-products") permanentRedirect("/shop");
+  const canonical = ancestry.map(c => c.slug).join("/");
+  if (slug.join("/") !== canonical) {
+    if (slug.length !== 1) notFound();
+    permanentRedirect(`/product-category/${canonical}`);
+  }
 
   const breadcrumbItems = [
     { label: "Home", href: "/" },
@@ -79,6 +93,8 @@ async function CategoryContent({ params }: PageProps) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBreadcrumbJsonLd(breadcrumbItems.map(b => ({ name: b.label, path: b.href })))) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildCollectionJsonLd(category.name, `/product-category/${canonical}`, products)) }} />
       <Breadcrumbs items={breadcrumbItems} />
       <h1 className="font-display text-[28px] font-extrabold uppercase leading-[1.05] md:text-[40px]">
         {category.name}

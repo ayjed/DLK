@@ -4,8 +4,7 @@ import { COLLECTIONS } from "@/data/collections";
 import { PRESS_POSTS } from "@/data/press";
 import { PUBLISHED_PRODUCTS } from "@/data/products";
 import type { Category } from "@/lib/types";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dlk.com.ng";
+import { absoluteUrl } from "@/lib/seo";
 
 function collectCategoryPaths(
   nodes: Category[],
@@ -15,7 +14,7 @@ function collectCategoryPaths(
   for (const node of nodes) {
     if (node.slug === "all-products") continue;
     const current = `${prefix}/${node.slug}`;
-    paths.push(current);
+    if (PUBLISHED_PRODUCTS.some(product => product.categorySlugs.some(slug => categoryContains(node, slug)))) paths.push(current);
     if (node.children) {
       paths.push(...collectCategoryPaths(node.children, current));
     }
@@ -23,35 +22,36 @@ function collectCategoryPaths(
   return paths;
 }
 
+function categoryContains(node: Category, slug: string): boolean {
+  return node.slug === slug || (node.children?.some(child => categoryContains(child, slug)) ?? false);
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/shop",
-    "/new-arrivals",
     "/bulk-custom",
     "/about-us",
     "/factory",
     "/contact",
     "/blog",
-    "/order-tracking",
     "/term-conditions",
     "/privacy-policy",
   ];
 
   const categoryRoutes = collectCategoryPaths(CATEGORY_TREE);
-  const productRoutes = PUBLISHED_PRODUCTS.map((p) => `/product/${p.slug}`);
   const collectionRoutes = COLLECTIONS.map((c) => `/collections/${c.slug}`);
   const pressRoutes = PRESS_POSTS.map((p) => `/blog/${p.slug}`);
 
   return [
     ...staticRoutes,
     ...categoryRoutes,
-    ...productRoutes,
     ...collectionRoutes,
     ...pressRoutes,
   ].map((route) => ({
-    url: `${SITE_URL}${route}`,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.7,
-  }));
+    url: absoluteUrl(route || "/"),
+  })).concat(PUBLISHED_PRODUCTS.map(product => ({
+    url: absoluteUrl(`/product/${product.slug}`),
+    images: product.images.map(absoluteUrl),
+  })));
 }

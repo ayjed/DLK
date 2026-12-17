@@ -1,3 +1,4 @@
+import { pageMetadata, buildCollectionJsonLd, serializeJsonLd } from "@/lib/seo";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -27,11 +28,7 @@ export async function generateMetadata({
   const data = await productService.getCollection(slug as CollectionSlug);
   if (!data) return { title: "Collection Not Found" };
 
-  return {
-    title: `${data.collection.name} | DLK Clothing Signatures`,
-    description: data.collection.description,
-    alternates: { canonical: `/collections/${slug}` },
-  };
+  return pageMetadata(`${data.collection.name} | DLK Clothing Signatures`, data.collection.description, `/collections/${slug}`, data.products[0]?.images[0], data.products.length > 0);
 }
 
 async function CollectionContent({ params }: PageProps) {
@@ -42,6 +39,7 @@ async function CollectionContent({ params }: PageProps) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildCollectionJsonLd(data.collection.name, `/collections/${slug}`, data.products)) }} />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },

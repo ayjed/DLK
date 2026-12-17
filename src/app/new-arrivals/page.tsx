@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -5,12 +6,11 @@ import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { productService } from "@/lib/product-service";
 
-export const metadata: Metadata = {
-  title: "New Arrivals | DLK Clothing Signatures",
-  description:
-    "Latest garments, PPE, and footwear from DLK Clothing Signatures Limited.",
-  alternates: { canonical: "/new-arrivals" },
-};
+export const metadata: Metadata = pageMetadata(
+  "New Arrivals | DLK Clothing Signatures",
+  "Latest garments, PPE, and footwear from DLK Clothing Signatures Limited.",
+  "/new-arrivals", undefined, false,
+);
 
 export default async function NewArrivalsPage() {
   const allProducts = await productService.getProducts();

@@ -403,3 +403,196 @@ body {
     flex-direction: column;
   }
 }
+
+/* A compact masthead and coordinated manufacturing sequence. */
+.premium-header {
+  background: #fcf8f2;
+  border-bottom: 1px solid #d9cbbb;
+  box-shadow: 0 4px 18px #1715120d;
+}
+
+.premium-header-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #29231d;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 180ms, color 180ms;
+}
+
+.premium-header-icon:hover { background: #e9dfd3; }
+@media (min-width: 1024px) {
+  .premium-menu-trigger { display: none; }
+}
+.premium-header-icon:focus-visible,
+.premium-nav-link:focus-visible,
+.premium-header-cta:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+.premium-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #322b24;
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.premium-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: #8c6546;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms ease;
+}
+.premium-nav-link:hover::after,
+.premium-nav-link[aria-current="page"]::after,
+.premium-nav-link[aria-expanded="true"]::after { transform: scaleX(1); }
+.premium-nav-link svg { transition: transform 220ms; }
+.premium-header-cta {
+  align-items: center;
+  gap: .7rem;
+  min-height: 44px;
+  padding-inline: 1.15rem;
+  border: 1px solid #342a21;
+  background: #342a21;
+  color: #fffaf3;
+  font-weight: 600;
+  font-size: .85rem;
+  white-space: nowrap;
+  transition: background-color 240ms, color 240ms;
+}
+.premium-header-cta:hover { background: transparent; color: #342a21; }
+.premium-header-cta svg { transition: transform 240ms; }
+.premium-header-cta:hover svg { transform: translate(2px, -2px); }
+.premium-cart-count {
+  position: absolute;
+  top: 5px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 3px;
+  border-radius: 999px;
+  background: #342a21;
+  color: white;
+  font-size: 10px;
+}
+
+.manufacture-section { overflow: clip; }
+.manufacture-gallery {
+  position: relative;
+  padding: 0 12% 15% 0;
+}
+.manufacture-primary {
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: #2f2924;
+  border-radius: .75rem;
+}
+.manufacture-secondary {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 46%;
+  aspect-ratio: 4 / 3;
+  border: 6px solid #eee7dd;
+  border-radius: .75rem;
+  overflow: hidden;
+  box-shadow: 0 16px 35px #17151224;
+}
+.manufacture-title > span,
+.enquiry-title > span {
+  display: block;
+  overflow: clip;
+  padding-block: .07em .11em;
+  margin-block-end: -.11em;
+}
+.manufacture-title > span > span,
+.enquiry-title > span > span { display: block; }
+.enquiry-shade {
+  background: linear-gradient(90deg, rgb(20 15 10 / 88%) 0%, rgb(20 15 10 / 65%) 51%, rgb(20 15 10 / 10%) 100%);
+}
+.enquiry-scene .enquiry-image img { object-position: 65% center; }
+
+@keyframes dlk-panel-wipe {
+  from { clip-path: inset(0 100% 0 0); transform: translateX(-4%); }
+  to { clip-path: inset(0); transform: translateX(0); }
+}
+@keyframes dlk-panel-slide {
+  from { opacity: .2; transform: translate3d(8%, 22%, 0) scale(.92); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes dlk-line-rise {
+  from { opacity: .3; transform: translateY(108%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dlk-copy-rise {
+  from { opacity: .15; transform: translateY(34px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dlk-enquiry-camera {
+  from { transform: translateY(-5%) scale(1.18); }
+  to { transform: translateY(4%) scale(1.11); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .manufacture-section { view-timeline: --manufacture block; }
+    .enquiry-scene { view-timeline: --enquiry block; }
+    .manufacture-primary {
+      animation: dlk-panel-wipe linear both;
+      animation-timeline: --manufacture;
+      animation-range: entry 5% cover 38%;
+    }
+    .manufacture-secondary {
+      animation: dlk-panel-slide linear both;
+      animation-timeline: --manufacture;
+      animation-range: entry 22% cover 49%;
+    }
+    .manufacture-title > span > span {
+      animation: dlk-line-rise linear both;
+      animation-timeline: --manufacture;
+      animation-range: entry 10% cover 38%;
+    }
+    .manufacture-title > span:nth-child(2) > span { animation-range: entry 20% cover 45%; }
+    .manufacture-kicker, .manufacture-detail, .manufacture-action {
+      animation: dlk-copy-rise linear both;
+      animation-timeline: --manufacture;
+      animation-range: entry 20% cover 47%;
+    }
+    .manufacture-action { animation-range: entry 28% cover 54%; }
+    .enquiry-image {
+      animation: dlk-enquiry-camera linear both;
+      animation-timeline: --enquiry;
+      animation-range: entry 0% exit 100%;
+    }
+    .enquiry-title > span > span {
+      animation: dlk-line-rise linear both;
+      animation-timeline: --enquiry;
+      animation-range: entry 6% cover 34%;
+    }
+    .enquiry-title > span:nth-child(2) > span { animation-range: entry 16% cover 42%; }
+    .enquiry-detail, .enquiry-action {
+      animation: dlk-copy-rise linear both;
+      animation-timeline: --enquiry;
+      animation-range: entry 18% cover 45%;
+    }
+    .enquiry-action { animation-range: entry 24% cover 52%; }
+  }
+}
+.manufacture-section:focus-within .manufacture-action,
+.enquiry-scene:focus-within .enquiry-action { animation: none; }
+@media (max-width: 767px) {
+  .enquiry-shade { background: linear-gradient(90deg, rgb(20 15 10 / 90%), rgb(20 15 10 / 50%)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-header-icon, .premium-nav-link::after, .premium-nav-link svg,
+  .premium-header-cta, .premium-header-cta svg { transition: none; }
+}

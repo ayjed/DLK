@@ -26,6 +26,7 @@ export function ProductCard({ product, categoryLabel, showPrice = true }: Produc
             width={1000}
             height={1000}
             src={product.images[0]}
+            label={product.name}
             sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw"
             className="border-0"
           />

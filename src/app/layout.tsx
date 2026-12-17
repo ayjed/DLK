@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/lib/auth";
 import { CartProvider } from "@/lib/cart";
+import { buildOrganizationJsonLd, buildWebsiteJsonLd, serializeJsonLd, SITE_URL, SEARCH_INDEXING_ENABLED } from "@/lib/seo";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -21,13 +22,12 @@ const ibmPlexSans = IBM_Plex_Sans({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dlk.com.ng";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "DLK Clothing Signatures Limited",
   description:
     "Garment, PPE, Shoe and Outsole manufacturing company with factories located in Lugbe, Abuja.",
+  robots: { index: SEARCH_INDEXING_ENABLED, follow: true },
   openGraph: {
     type: "website",
     siteName: "DLK Clothing Signatures Limited",
@@ -36,6 +36,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  icons: { icon: "/images/dlk-logo-transparent.webp" },
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
 };
 
 export default function RootLayout({
@@ -45,10 +47,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-NG"
       className={`${archivo.variable} ${ibmPlexSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildOrganizationJsonLd()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildWebsiteJsonLd()) }} />
         <AuthProvider>
           <CartProvider>
             <a

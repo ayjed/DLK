@@ -1,3 +1,4 @@
+import { pageMetadata, buildArticleJsonLd, serializeJsonLd } from "@/lib/seo";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -22,11 +23,7 @@ export async function generateMetadata({
   const post = PRESS_POSTS.find((p) => p.slug === slug);
   if (!post) return { title: "Post Not Found" };
 
-  return {
-    title: `${post.title} | DLK Clothing Signatures`,
-    description: post.summary,
-    alternates: { canonical: `/blog/${post.slug}` },
-  };
+  return pageMetadata(`${post.title} | DLK Clothing Signatures`, post.summary, `/blog/${post.slug}`);
 }
 
 async function BlogPostContent({ params }: PageProps) {
@@ -36,6 +33,7 @@ async function BlogPostContent({ params }: PageProps) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildArticleJsonLd(post)) }} />
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },

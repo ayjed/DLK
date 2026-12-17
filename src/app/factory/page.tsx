@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -6,12 +7,11 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { SITE_INFO } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Our Factory & Facilities | DLK Clothing Signatures",
-  description:
-    "Garment, PPE, footwear and outsole production at our factory in Lugbe, Abuja.",
-  alternates: { canonical: "/factory" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Our Factory & Facilities | DLK Clothing Signatures",
+  "Garment, PPE, footwear and outsole production at our factory in Lugbe, Abuja.",
+  "/factory",
+);
 
 export default function FactoryPage() {
   return (

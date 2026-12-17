@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -6,11 +7,11 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { SITE_INFO } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "About Us | DLK Clothing Signatures",
-  description: SITE_INFO.description,
-  alternates: { canonical: "/about-us" },
-};
+export const metadata: Metadata = pageMetadata(
+  "About Us | DLK Clothing Signatures",
+  SITE_INFO.description,
+  "/about-us",
+);
 
 export default function AboutUsPage() {
   return (

@@ -1,15 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "Order Tracking | DLK Clothing Signatures",
-  description:
-    "Track an order or quote reference with DLK Clothing Signatures Limited.",
-  alternates: { canonical: "/order-tracking" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Order Tracking | DLK Clothing Signatures",
+  "Track an order or quote reference with DLK Clothing Signatures Limited.",
+  "/order-tracking", undefined, false,
+);
 
 export default function OrderTrackingPage() {
   return (

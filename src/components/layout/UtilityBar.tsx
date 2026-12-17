@@ -1,44 +1,15 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { SITE_INFO } from "@/data/site";
 
 export function UtilityBar() {
   return (
-    <div className="hidden h-8 border-b border-line bg-fog text-[11px] font-medium uppercase tracking-[0.1em] text-mute md:block">
-      <Container className="flex h-full items-center justify-between">
+    <div className="hidden bg-[#171512] text-[11px] tracking-[0.06em] text-[#e6d8c7] md:block">
+      <Container className="flex h-8 items-center justify-between">
+        <span>Made in Abuja, Nigeria</span>
         <div className="flex items-center gap-5">
-          <Link
-            href="/product-category/footwear"
-            className="transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            Footwear
-          </Link>
-          <Link
-            href="/product-category/personal-protective-equipment-ppe"
-            className="transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            PPE
-          </Link>
-          <Link
-            href="/product-category/garments/service-uniforms"
-            className="transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            Service Uniforms
-          </Link>
-        </div>
-        <div className="flex items-center gap-5">
-          <a
-            href="tel:+2347039863757"
-            className="transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            +234 703 986 3757
-          </a>
-          <Link
-            href="/contact"
-            className="transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            Contact us
-          </Link>
-          <span className="text-ink">Factory direct, Lugbe, Abuja</span>
+          <a href={`tel:${SITE_INFO.phone.replaceAll(" ", "")}`} className="hover:text-white focus-visible:outline-2 focus-visible:outline-brand-on-dark">{SITE_INFO.phone}</a>
+          <Link href="/contact" className="hover:text-white focus-visible:outline-2 focus-visible:outline-brand-on-dark">Contact us</Link>
         </div>
       </Container>
     </div>

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -5,12 +6,11 @@ import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { PRESS_POSTS } from "@/data/press";
 
-export const metadata: Metadata = {
-  title: "Our Press | DLK Clothing Signatures",
-  description:
-    "Press releases and updates from DLK Clothing Signatures Limited.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Our Press | DLK Clothing Signatures",
+  "Press releases and updates from DLK Clothing Signatures Limited.",
+  "/blog",
+);
 
 export default function BlogPage() {
   return (

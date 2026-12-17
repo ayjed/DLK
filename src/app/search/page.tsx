@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,11 +9,11 @@ import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { productService } from "@/lib/product-service";
 
-export const metadata: Metadata = {
-  title: "Search Catalogue | DLK Clothing Signatures",
-  description: "Search DLK Clothing Signatures products and categories.",
-  alternates: { canonical: "/search" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Search Catalogue | DLK Clothing Signatures",
+  "Search DLK Clothing Signatures products and categories.",
+  "/search", undefined, false,
+);
 
 type SearchPageProps = {
   searchParams: Promise<{ q?: string }>;

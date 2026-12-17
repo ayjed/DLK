@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { SITE_INFO } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | DLK Clothing Signatures",
-  description: "Terms and conditions for DLK Clothing Signatures Limited.",
-  alternates: { canonical: "/term-conditions" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Terms & Conditions | DLK Clothing Signatures",
+  "Terms and conditions for DLK Clothing Signatures Limited.",
+  "/term-conditions",
+);
 
 export default function TermsConditionsPage() {
   return (

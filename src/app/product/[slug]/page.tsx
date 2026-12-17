@@ -11,7 +11,7 @@ import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductPriceAction } from "@/components/catalog/ProductPriceAction";
 import { PUBLISHED_PRODUCTS } from "@/data/products";
 import { productService } from "@/lib/product-service";
-import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildProductJsonLd, pageMetadata, productDescription, serializeJsonLd } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -28,13 +28,12 @@ export async function generateMetadata({
   const product = await productService.getProduct(slug);
   if (!product) return { title: "Product Not Found" };
 
-  return {
-    title: `${product.name} | DLK Clothing Signatures`,
-    description:
-      product.summary ??
-      `${product.name} manufactured by DLK Clothing Signatures Limited in Lugbe, Abuja.`,
-    alternates: { canonical: `/product/${product.slug}` },
-  };
+  return pageMetadata(
+    `${product.name} | DLK Clothing Signatures`,
+    productDescription(product),
+    `/product/${product.slug}`,
+    product.images[0],
+  );
 }
 
 async function ProductContent({ params }: PageProps) {
@@ -77,17 +76,17 @@ async function ProductContent({ params }: PageProps) {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(
     breadcrumbItems.map((b) => ({ name: b.label, path: b.href }))
   );
-  const productJsonLd = buildProductJsonLd(product);
+  const productJsonLd = buildProductJsonLd(product, categoryName);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(productJsonLd) }}
       />
       <Section variant="light">
         <Container>
@@ -118,6 +117,8 @@ async function ProductContent({ params }: PageProps) {
               <h1 className="mt-2 font-display text-[26px] font-extrabold uppercase leading-[1.1] md:text-[34px]">
                 {product.name}
               </h1>
+
+              {product.summary && <p className="mt-3 text-sm leading-relaxed text-mute">{product.summary}</p>}
 
               {product.regulatory ? (
                 <p className="mt-3 inline-block border border-line bg-fog px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink">

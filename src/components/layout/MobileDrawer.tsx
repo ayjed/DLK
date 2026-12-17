@@ -40,7 +40,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
-      className="fixed inset-0 z-50 flex flex-col bg-paper md:hidden"
+      className="fixed inset-0 z-50 flex flex-col bg-paper lg:hidden"
     >
       <div className="flex h-16 items-center justify-between border-b border-line px-4">
         <span className="font-display text-base font-extrabold uppercase tracking-[0.06em]">

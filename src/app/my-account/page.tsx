@@ -1,15 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "My Account | DLK Clothing Signatures",
-  description:
-    "Contact DLK Clothing Signatures Limited for account and trade pricing enquiries.",
-  alternates: { canonical: "/my-account" },
-};
+export const metadata: Metadata = pageMetadata(
+  "My Account | DLK Clothing Signatures",
+  "Contact DLK Clothing Signatures Limited for account and trade pricing enquiries.",
+  "/my-account", undefined, false,
+);
 
 export default function MyAccountPage() {
   return (

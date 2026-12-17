@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -5,12 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { SITE_INFO, SUPPORT_CONTACTS } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Contact Us | DLK Clothing Signatures",
-  description:
-    "Contact DLK Clothing Signatures Limited in Lugbe, Abuja for factory-direct orders and enquiries.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Contact Us | DLK Clothing Signatures",
+  "Contact DLK Clothing Signatures Limited in Lugbe, Abuja for factory-direct orders and enquiries.",
+  "/contact",
+);
 
 export default function ContactPage() {
   return (
