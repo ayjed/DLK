@@ -1,9 +1,40 @@
-import { FooterLink } from "@/components/layout/FooterLink";
 import Image from "next/image";
+import { FooterLink } from "@/components/layout/FooterLink";
 import { Container } from "@/components/ui/Container";
 import { SITE_INFO } from "@/data/site";
 
-const CONTACT_EMAIL = SITE_INFO.email;
+const groups = [
+  {
+    title: "Catalogue",
+    links: [
+      { href: "/shop", label: "All products" },
+      { href: "/product-category/footwear", label: "Footwear & boots" },
+      { href: "/product-category/personal-protective-equipment-ppe", label: "Safety & PPE" },
+      { href: "/product-category/garments/service-uniforms", label: "Service uniforms" },
+      { href: "/product-category/garments/school-uniforms", label: "School uniforms" },
+      { href: "/product-category/bags-2", label: "Bags" },
+      { href: "/product-category/hotel-industry-wears", label: "Hospitality workwear" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about-us", label: "About DLK" },
+      { href: "/factory", label: "Our factory" },
+      { href: "/blog", label: "Press" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    title: "Orders",
+    links: [
+      { href: "/bulk-custom", label: "Bulk & custom enquiries" },
+      { href: "/order-tracking", label: "Order tracking" },
+    ],
+  },
+];
+
+const footerLinkStyle = "text-[#d8cec0] underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-[#ffd9ad]";
 
 async function getCurrentYear() {
   "use cache";
@@ -14,168 +45,43 @@ export async function Footer() {
   const year = await getCurrentYear();
 
   return (
-    <footer className="mt-auto bg-ink text-paper">
+    <footer className="mt-auto bg-[#171512] text-[#fcf7ef]">
       <Container className="py-12 md:py-16">
-        <div className="flex flex-col justify-between gap-8 border-b border-line-dark pb-10 md:flex-row md:items-end">
-          <div>
-            <FooterLink
-              href="/"
-              className="inline-flex items-center gap-3 font-display text-xl font-extrabold uppercase tracking-[0.06em] text-paper focus-visible:outline-2 focus-visible:outline-brand"
-            >
-              <Image src="/images/dlk-logo.webp" alt="DLK" width={48} height={48} />
-              Clothing Signatures
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
+          <div className="col-span-2 lg:col-span-1">
+            <FooterLink href="/" className="inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#ffd9ad]">
+              <Image src="/images/dlk-logo-transparent.webp" alt="DLK" width={50} height={50} />
+              <span className="font-display text-lg font-bold">Clothing Signatures</span>
             </FooterLink>
-            <p className="mt-2 max-w-md text-sm text-mute-dark">
-              Garment, PPE, shoe and outsole manufacturing in Lugbe, Abuja.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute-dark">
-              The factory
-            </h3>
-            <address className="mt-3 space-y-2 text-sm not-italic leading-relaxed text-paper">
+            <address className="mt-5 max-w-[29ch] space-y-2 text-sm not-italic leading-relaxed text-[#d8cec0]">
+              <p>{SITE_INFO.address}</p>
               <p>
-                Plot A345, Emeka Nwafor Street, Near Setraco Quarters, Aco Amac
-                Estate, Sabon Lugbe, Airport Road, Abuja.
-              </p>
-              <p>
-                <a
-                  href="tel:+2347039863757"
-                  className="underline underline-offset-4 hover:text-mute-dark focus-visible:outline-2 focus-visible:outline-brand"
-                >
-                  +234 703 986 3757
+                <a href={`tel:${SITE_INFO.phone.replaceAll(" ", "")}`} className={footerLinkStyle}>
+                  {SITE_INFO.phone}
                 </a>
               </p>
-              {CONTACT_EMAIL ? (
-                <p>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="underline underline-offset-4 hover:text-mute-dark focus-visible:outline-2 focus-visible:outline-brand"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
-                </p>
-              ) : null}
+              {SITE_INFO.email && (
+                <p><a href={`mailto:${SITE_INFO.email}`} className={footerLinkStyle}>{SITE_INFO.email}</a></p>
+              )}
             </address>
           </div>
-
-          <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute-dark">
-              Categories
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <FooterLink href="/product-category/footwear" className="hover:text-mute-dark">
-                  Footwear &amp; Boots
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink
-                  href="/product-category/personal-protective-equipment-ppe"
-                  className="hover:text-mute-dark"
-                >
-                  PPE
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink
-                  href="/product-category/garments/service-uniforms"
-                  className="hover:text-mute-dark"
-                >
-                  Service Uniforms
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink
-                  href="/product-category/garments/school-uniforms"
-                  className="hover:text-mute-dark"
-                >
-                  School Uniforms
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/product-category/bags-2" className="hover:text-mute-dark">
-                  Bags
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink
-                  href="/product-category/hotel-industry-wears"
-                  className="hover:text-mute-dark"
-                >
-                  Hotel Industry Wears
-                </FooterLink>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute-dark">
-              Bulk solutions
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <FooterLink href="/bulk-custom" className="hover:text-mute-dark">
-                  Request a quote
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/bulk-custom" className="hover:text-mute-dark">
-                  Custom manufacturing
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/order-tracking" className="hover:text-mute-dark">
-                  Order tracking
-                </FooterLink>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-mute-dark">
-              Company
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <FooterLink href="/about-us" className="hover:text-mute-dark">
-                  About us
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/factory" className="hover:text-mute-dark">
-                  Factory
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/blog" className="hover:text-mute-dark">
-                  Our press
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/contact" className="hover:text-mute-dark">
-                  Contact
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/term-conditions" className="hover:text-mute-dark">
-                  Terms &amp; conditions
-                </FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/privacy-policy" className="hover:text-mute-dark">
-                  Privacy policy
-                </FooterLink>
-              </li>
-            </ul>
-          </div>
+          {groups.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h2 className="border-b border-white/15 pb-2 text-sm font-semibold">{title}</h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {links.map(({ href, label }) => (
+                  <li key={href}><FooterLink href={href} className={footerLinkStyle}>{label}</FooterLink></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-
-        <div className="border-t border-line-dark pt-6 text-xs text-mute-dark">
-          © {year} DLK Clothing Signatures Ltd. All rights reserved.
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#d8cec0]">
+          <p>© {year} DLK Clothing Signatures Limited.</p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+            <FooterLink href="/privacy-policy" className={footerLinkStyle}>Privacy policy</FooterLink>
+            <FooterLink href="/term-conditions" className={footerLinkStyle}>Terms &amp; conditions</FooterLink>
+          </nav>
         </div>
       </Container>
     </footer>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { FeaturedProducts } from "@/components/home/FeaturedProducts";
+import { CategoryStack } from "@/components/home/CategoryStack";
 import { ManufacturingBanner } from "@/components/home/ManufacturingBanner";
 import { buildOrganizationJsonLd } from "@/lib/seo";
 
@@ -23,7 +23,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <FeaturedProducts />
+      <CategoryStack />
       <ManufacturingBanner />
     </main>
   );
