@@ -9,6 +9,7 @@ import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductPriceAction } from "@/components/catalog/ProductPriceAction";
 import { productService } from "@/lib/product-service";
+import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -67,8 +68,21 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const categoryPath = ancestry.map((c) => c.slug).join("/");
   const categoryName = ancestry[ancestry.length - 1]?.name ?? primaryCatSlug;
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+    breadcrumbItems.map((b) => ({ name: b.label, path: b.href }))
+  );
+  const productJsonLd = buildProductJsonLd(product);
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <Section variant="light">
         <Container>
           <Breadcrumbs items={breadcrumbItems} />

@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
 import { productService } from "@/lib/product-service";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string[] }>;
@@ -55,8 +56,16 @@ export default async function ProductCategoryPage({ params }: PageProps) {
 
   const subCategories = category.children ?? [];
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+    breadcrumbItems.map((b) => ({ name: b.label, path: b.href }))
+  );
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Section variant="light">
         <Container>
           <Breadcrumbs items={breadcrumbItems} />
